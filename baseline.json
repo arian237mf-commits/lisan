@@ -1,0 +1,436 @@
+{
+  "revision": 2,
+  "cards": {
+    "01": {
+      "needs": [],
+      "version": "0.1",
+      "requirements": [
+        "ORG01",
+        "ORG02"
+      ]
+    },
+    "02": {
+      "needs": [
+        "01"
+      ],
+      "version": "0.1",
+      "requirements": [
+        "APP01",
+        "APP02",
+        "APP03"
+      ]
+    },
+    "03": {
+      "needs": [
+        "01"
+      ],
+      "version": "0.1",
+      "requirements": [
+        "EDU01",
+        "EDU02"
+      ]
+    },
+    "04": {
+      "needs": [
+        "02"
+      ],
+      "version": "0.1",
+      "requirements": [
+        "DAT01",
+        "DAT02"
+      ]
+    },
+    "05": {
+      "needs": [
+        "03",
+        "04"
+      ],
+      "version": "0.1",
+      "requirements": [
+        "USR01",
+        "USR02",
+        "USR03"
+      ]
+    },
+    "06": {
+      "needs": [
+        "04"
+      ],
+      "version": "0.1",
+      "requirements": [
+        "LRN01",
+        "LRN02"
+      ]
+    },
+    "07": {
+      "needs": [
+        "06"
+      ],
+      "version": "0.1",
+      "requirements": [
+        "LRN03",
+        "LRN04"
+      ]
+    },
+    "08": {
+      "needs": [
+        "05",
+        "07"
+      ],
+      "version": "0.1",
+      "requirements": [
+        "TIM01",
+        "TIM02",
+        "TIM03"
+      ]
+    },
+    "09": {
+      "needs": [
+        "04"
+      ],
+      "version": "0.1",
+      "requirements": [
+        "DAT03",
+        "DAT04"
+      ]
+    },
+    "10": {
+      "needs": [
+        "03",
+        "04"
+      ],
+      "version": "0.2",
+      "requirements": [
+        "SRC01",
+        "SRC02"
+      ]
+    },
+    "11": {
+      "needs": [
+        "05"
+      ],
+      "version": "0.2",
+      "requirements": [
+        "AUD01",
+        "AUD02"
+      ]
+    },
+    "12": {
+      "needs": [
+        "10",
+        "11"
+      ],
+      "version": "0.2",
+      "requirements": [
+        "PHO01",
+        "PHO02",
+        "PHO03"
+      ]
+    },
+    "13": {
+      "needs": [
+        "10"
+      ],
+      "version": "0.2",
+      "requirements": [
+        "QUR01",
+        "QUR02"
+      ]
+    },
+    "14": {
+      "needs": [
+        "08",
+        "12",
+        "13"
+      ],
+      "version": "0.2",
+      "requirements": [
+        "CUR01",
+        "CUR02"
+      ]
+    },
+    "15": {
+      "needs": [
+        "11",
+        "10"
+      ],
+      "version": "0.3",
+      "requirements": [
+        "BAG01",
+        "BAG02"
+      ]
+    },
+    "16": {
+      "needs": [
+        "15",
+        "08"
+      ],
+      "version": "0.3",
+      "requirements": [
+        "BAG03",
+        "BAG04"
+      ]
+    },
+    "17": {
+      "needs": [
+        "05"
+      ],
+      "version": "0.3",
+      "requirements": [
+        "AIM01",
+        "AIM02",
+        "AIM03",
+        "AIM04"
+      ]
+    },
+    "18": {
+      "needs": [
+        "16",
+        "17"
+      ],
+      "version": "0.3",
+      "requirements": [
+        "BAG05",
+        "BAG06"
+      ]
+    },
+    "19": {
+      "needs": [
+        "15"
+      ],
+      "version": "0.3",
+      "requirements": [
+        "BAG07",
+        "BAG08"
+      ]
+    },
+    "20": {
+      "needs": [
+        "13",
+        "11"
+      ],
+      "version": "0.4",
+      "requirements": [
+        "QUR03",
+        "QUR04"
+      ]
+    },
+    "21": {
+      "needs": [
+        "20",
+        "19"
+      ],
+      "version": "0.4",
+      "requirements": [
+        "QUR05",
+        "QUR06"
+      ]
+    },
+    "22": {
+      "needs": [
+        "10",
+        "05"
+      ],
+      "version": "0.4",
+      "requirements": [
+        "GRM01",
+        "GRM02"
+      ]
+    },
+    "23": {
+      "needs": [
+        "14",
+        "16",
+        "20",
+        "22"
+      ],
+      "version": "0.4",
+      "requirements": [
+        "CUR03",
+        "CUR04"
+      ]
+    },
+    "24": {
+      "needs": [
+        "06",
+        "10"
+      ],
+      "version": "0.5",
+      "requirements": [
+        "LEX01",
+        "LEX02"
+      ]
+    },
+    "25": {
+      "needs": [
+        "24",
+        "08",
+        "22"
+      ],
+      "version": "0.5",
+      "requirements": [
+        "ERR01",
+        "ERR02"
+      ]
+    },
+    "26": {
+      "needs": [
+        "24"
+      ],
+      "version": "0.5",
+      "requirements": [
+        "HIS01",
+        "HIS02"
+      ]
+    },
+    "27": {
+      "needs": [
+        "25"
+      ],
+      "version": "0.5",
+      "requirements": [
+        "MET01",
+        "MET02"
+      ]
+    },
+    "28": {
+      "needs": [
+        "10",
+        "09"
+      ],
+      "version": "0.6",
+      "requirements": [
+        "LIB01"
+      ]
+    },
+    "29": {
+      "needs": [
+        "28",
+        "24"
+      ],
+      "version": "0.6",
+      "requirements": [
+        "LIB02",
+        "LIB03"
+      ]
+    },
+    "30": {
+      "needs": [
+        "29",
+        "25"
+      ],
+      "version": "0.6",
+      "requirements": [
+        "LIB04",
+        "LIB05"
+      ]
+    },
+    "31": {
+      "needs": [
+        "23",
+        "29",
+        "20",
+        "30"
+      ],
+      "version": "0.6",
+      "requirements": [
+        "CUR05",
+        "CUR06"
+      ]
+    },
+    "32": {
+      "needs": [
+        "09",
+        "04"
+      ],
+      "version": "1.0",
+      "requirements": [
+        "SYN01",
+        "SYN02"
+      ]
+    },
+    "33": {
+      "needs": [
+        "18",
+        "22",
+        "27"
+      ],
+      "version": "1.0",
+      "requirements": [
+        "ADV01",
+        "ADV02"
+      ]
+    },
+    "34": {
+      "needs": [
+        "21",
+        "26",
+        "30",
+        "31",
+        "32",
+        "33"
+      ],
+      "version": "1.0",
+      "requirements": [
+        "QAT01",
+        "QAT02"
+      ]
+    },
+    "35": {
+      "needs": [
+        "34"
+      ],
+      "version": "1.0",
+      "requirements": [
+        "REL01",
+        "REL02"
+      ]
+    },
+    "36": {
+      "needs": [
+        "31",
+        "26",
+        "33"
+      ],
+      "version": "2.0",
+      "requirements": [
+        "CUR07",
+        "CUR08"
+      ]
+    },
+    "37": {
+      "needs": [
+        "29",
+        "26"
+      ],
+      "version": "2.0",
+      "requirements": [
+        "MAN01"
+      ]
+    },
+    "38": {
+      "needs": [
+        "27",
+        "19",
+        "17"
+      ],
+      "version": "2.0",
+      "requirements": [
+        "OPT01"
+      ]
+    },
+    "39": {
+      "needs": [
+        "35",
+        "36",
+        "37",
+        "38"
+      ],
+      "version": "2.0",
+      "requirements": [
+        "OPS01",
+        "OPS02"
+      ]
+    }
+  }
+}
