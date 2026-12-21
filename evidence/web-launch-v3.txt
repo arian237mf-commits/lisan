@@ -1,0 +1,102 @@
+LISAN web launch regression, 2026-12-21. Debian 13 x64.
+Flutter 3.44.0, Dart 3.12.0. Chromium 156.0.8078.79 via Playwright.
+Only the draft debug exercise. No validated content or physical device result.
+
+Before fix, opening the original index.html with file://
+failed file:///flutter_bootstrap.js net::ERR_FILE_NOT_FOUND
+base file:/// app 0 body ''
+LISAN_PORTABLE=apps/lisan/build/web/index.html LISAN_START_TIMEOUT=3200 python3 -B tools/test_web_start.py (original four cases)
+test_subpath (__main__.Launch.test_subpath) ... resource diagnostics ['404 http://127.0.0.1:43339/flutter_bootstrap.js', 'http://127.0.0.1:43339/flutter_bootstrap.js']
+ERROR: test_failed_bootstrap (__main__.Launch.test_failed_bootstrap)
+ERROR: test_open_folder_without_server (__main__.Launch.test_open_folder_without_server)
+ERROR: test_portable (__main__.Launch.test_portable)
+ERROR: test_subpath (__main__.Launch.test_subpath)
+FAILED (errors=4)
+
+After moving the previous web output out of the build directory
+tools/build_web.sh debug
+✓ Built build/web
+37 static files ea413d45f6a2e013500f69ea414feffe79374b7ca2e4a56fbdc3e8475d37397a
+demo/LISAN.html 8345976 bytes, 18 embedded resources
+2f471c4a181f03ce5338ae98c2559e9e31e9192f48875f551f47acbd6d6e1cde  demo/LISAN.html
+0a3aa53fde5902b7a8bbd10f76337ccd4fecea8582f68a9c5bd13cf15326b75d  evidence/web-launch-v3.png
+
+Linux Chromium headless shell. LISAN_PORTABLE pointed at the verified download copy.
+python3 -B tools/test_web_start.py
+test_failed_bootstrap (__main__.Launch.test_failed_bootstrap) ... ok
+test_open_folder_without_server (__main__.Launch.test_open_folder_without_server) ... ok
+test_portable (__main__.Launch.test_portable) ... ok
+test_portable_http (__main__.Launch.test_portable_http) ... ok
+test_subpath (__main__.Launch.test_subpath) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 14.422s
+
+OK
+The standalone HTML was copied to a Persian filename, opened offline, then reloaded
+after selecting a correct answer. The /lisan/ subdirectory test restored the
+response offline after the service worker activated. Failed bootstrap recovery
+was tested by aborting the first request and clicking retry. The single-file HTTP
+test used one HTTP request. The screenshot was captured offline without semantics enabled.
+
+Managed Chromium blocked file:// locally (net::ERR_BLOCKED_BY_ADMINISTRATOR).
+HTTP test on this Chromium using only loopback
+CHROME_EXECUTABLE=/usr/bin/chromium python3 -B tools/test_web_start.py Launch.test_portable_http Launch.test_subpath
+test_portable_http (__main__.Launch.test_portable_http) ... ok
+test_subpath (__main__.Launch.test_subpath) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 8.768s
+
+OK
+python3 -Bu tools/web_journey.py
+Chromium 156.0.8078.79
+Shell installed. Server stopped and browser offline.
+Feedback restored offline in new tab.
+Offline ZIP export verified independently.
+Next-day review, restored hint, assisted feedback. No external requests or page errors.
+python3 -Bu tools/test_library_web.py
+Offline Chromium 156.0.8078.79 opened local .book, exported page 2 bookmark with matching edition.
+LISAN_VOICE_KEYS=0 CHROME_EXECUTABLE=/usr/bin/chromium python3 -Bu tools/test_voice_web.py
+Chromium synthetic input only 156.0.8078.79 pointer
+Denied permission handled
+Wall times 0.75x / 1.25x (s): [2.175, 1.906]
+Cancel, capture, playback and deletion completed
+LISAN_VOICE_KEYS=1 CHROME_EXECUTABLE=/usr/bin/chromium python3 -Bu tools/test_voice_web.py
+Chromium synthetic input only 156.0.8078.79 keyboard
+Denied permission handled
+Wall times 0.75x / 1.25x (s): [2.157, 1.768]
+Cancel, capture, playback and deletion completed
+LISAN_VOICE_PORTABLE=1 CHROME_EXECUTABLE=/usr/bin/chromium python3 -Bu tools/test_voice_web.py
+Chromium synthetic input only 156.0.8078.79 pointer
+Denied permission handled
+Wall times 0.75x / 1.25x (s): [2.616, 1.821]
+Cancel, capture, playback and deletion completed
+
+Regression excerpts. Dart tests run in learning_core, then local_store. Flutter tests in apps/lisan.
++ python3 tools/agent.py check
+39 cards; 81 criteria; 16 recorded done; structural checks only
++ python3 tools/agent.py next
+Blocked: 11 13 17 22
++ python3 -B -m unittest discover -s tests -v
+Ran 23 tests in 5.112s
+OK
++ unshare -Urn python3 -B -m unittest discover -s tests/integration -v
+Ran 6 tests in 0.665s
+OK
++ dart format --output=none --set-exit-if-changed packages/learning_core/lib packages/learning_core/test packages/learning_core/bin packages/local_store/lib packages/local_store/test packages/local_store/bin apps/lisan/lib apps/lisan/test
+Formatted 83 files (0 changed) in 0.27 seconds.
++ dart analyze
+No issues found!
++ dart test -r expanded --concurrency=1
+00:01 +31: All tests passed!
++ dart analyze
+No issues found!
++ dart test -r expanded --concurrency=1
+00:05 +24: All tests passed!
++ dart test -r expanded -p chrome test/web_test.dart
+00:00 +12: All tests passed!
++ flutter analyze --no-pub
+No issues found! (ran in 0.9s)
++ flutter test --no-pub -r expanded --concurrency=1
+00:25 +29: All tests passed!

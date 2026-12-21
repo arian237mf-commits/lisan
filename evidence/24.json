@@ -1,0 +1,17 @@
+{
+  "revision": "2b6424b5c6be164f",
+  "environment": "Debian 13 Dart 3.12 Flutter 3.44.0 flutter_tester",
+  "input": "prerequisite and semantic cycles, lexical search, kit draft going, knowledge, writing and two possible senses of دفتر",
+  "expected": "reject hard cycle only, retain separate roots, filter entries and navigate links",
+  "command": "packages/learning_core: dart analyze && dart test -r expanded; apps/lisan: flutter analyze --no-pub && flutter test --no-pub -r expanded --concurrency=1",
+  "initial": "Lexicon and view missing, load failed",
+  "observed": "21 domain and 15 Flutter passed. Display and graph behavior only. Root candidates and sense hypotheses unvalidated, marked development.",
+  "rollback": "reopen 24; remove debug entry and rebuild graph from source",
+  "artifact": "evidence/run-24.txt",
+  "card": "24",
+  "criteria": {
+    "LEX01": "Search all lexical fields and provenance, preserve marks, graph walk limited, cycles checked",
+    "LEX02": "UI tested two distinct roots in going demo, four forms each for knowledge and writing, ambiguity split and link navigation. No approval for content."
+  },
+  "status": "pass"
+}

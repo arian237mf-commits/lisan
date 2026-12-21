@@ -1,0 +1,19 @@
+00:00 +0: loading /workspace/lisan/apps/lisan/test/lesson_flow_test.dart
+test/lesson_flow_test.dart:16:49: Error: No named parameter with the name 'store'.
+ await t.pumpWidget(Lisan(budget:MemoryBudget(),store:store));
+                                                ^^^^^
+Bad state: Too many elements
+Targeted budget button by label after adding lesson controls.
+00:00 +0: loading /workspace/lisan/apps/lisan/test/lesson_flow_test.dart
+00:00 +0: /workspace/lisan/apps/lisan/test/lesson_flow_test.dart: offline supported lesson persists hint and feedback on disk
+00:01 +1: /workspace/lisan/apps/lisan/test/lesson_flow_test.dart: offline supported lesson persists hint and feedback on disk
+00:01 +2: /workspace/lisan/apps/lisan/test/lesson_flow_test.dart: offline supported lesson persists hint and feedback on disk
+00:01 +3: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 768.0 Brightness.dark at 200% with keyboard and Arabic
+00:01 +4: /workspace/lisan/apps/lisan/test/lesson_flow_test.dart: optional self-check stops; no recording and unknown distinct
+00:01 +5: /workspace/lisan/apps/lisan/test/lesson_flow_test.dart: optional self-check stops; no recording and unknown distinct
+00:01 +6: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 1440.0 Brightness.dark at 200% with keyboard and Arabic
+00:01 +7: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 1440.0 Brightness.light at 200% with keyboard and Arabic
+00:02 +8: /workspace/lisan/apps/lisan/test/widget_test.dart: (tearDownAll)
+00:02 +8: All tests passed!
+Analyzing lisan...                                              
+No issues found! (ran in 9.2s)

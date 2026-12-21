@@ -1,0 +1,16 @@
+{
+  "revision": "123098850e0220f7",
+  "environment": "Debian، فضای نام شبکهٔ جدا، Poppler 25.03 و Tesseract 5.5.0",
+  "input": "TXT، EPUB، PDF، PNG مصنوعی و دادهٔ خراب",
+  "expected": "تشخیص اختیاری، اصلاح و پیش‌نمایش بدون تغییر اصل یا اجرای پیوند",
+  "command": "unshare -Urn python3 -B -m unittest discover -s tests/integration -v && python3 -B -m unittest discover -s tests -v",
+  "initial": "ماژول غایب بود، سپس اسکن ناقص قبول شد و یک حرف در تشخیص افتاد.",
+  "observed": "۴ آزمون ورود و ۲۳ آزمون کیت گذشت. در آزمایش فارسی آ به ا تبدیل شد و اصلاح جدا ماند. آزمون دقت عمومی نیست.",
+  "rollback": "کنار گذاشتن ابزار اختیاری و بازکردن اصل با نسخهٔ قبلی، حذف فقط خروجی‌های منتخب.",
+  "artifact": "evidence/run-28.txt",
+  "card": "28",
+  "criteria": {
+    "LIB01": "سه قالب متنی و اسکن محلی، پیش‌نمایش، لنگر، اصلاح، رد فایل خراب و جلوگیری از بازنویسی در ابزار محلی لینوکس."
+  },
+  "status": "pass"
+}

@@ -1,0 +1,21 @@
++0 -1: loading test/tutor_test.dart [E]
+  Failed to load "test/tutor_test.dart":
+  test/tutor_test.dart:5:33: Error: Undefined name 'Role'.
+   const req=TutorRequest('local',Role.teacher,'goal','L0','shared','fa','rev1');
+00:00 +0: loading /workspace/lisan/apps/lisan/test/tutor_http_test.dart
+test/tutor_http_test.dart:5:8: Error: Error when reading 'lib/adapters/tutor_http.dart': No such file or directory
+import 'package:lisan/adapters/tutor_http.dart';
+       ^
+Formatted test/tutor_test.dart
+No issues found!
+00:00 +8: loading test/tutor_test.dart
+00:00 +8: test/tutor_test.dart: paid default zero and consent gate, budget, cache and reference revision
+00:00 +9: test/tutor_test.dart: offline failure, stale, false span, fabricated evidence, unrelated and conflicting claims abstain
+00:00 +10: test/tutor_test.dart: six bounded roles, memory removal, private cache, sealed keys and prompt isolation
+00:00 +11: test/tutor_test.dart: fixed support and abstention cases before and after cache, budget and handoff isolation
+00:00 +17: All tests passed!
+No issues found! (ran in 7.8s)
+00:03 +5: loading /workspace/lisan/apps/lisan/test/tutor_http_test.dart
+00:03 +5: /workspace/lisan/apps/lisan/test/tutor_http_test.dart: local HTTP contract, cache, private owner, model change and server outage
+00:08 +13: All tests passed!
+Dart 3.12 + Flutter 3.44, synthetic evidence and local HTTP contract server only. No live model, educational calibration or third-party transfer. No quality uplift inferred.

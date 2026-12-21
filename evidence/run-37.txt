@@ -1,0 +1,72 @@
+00:00 +0: loading /workspace/lisan/apps/lisan/test/manuscript_test.dart
+test/manuscript_test.dart:6:8: Error: Error when reading 'lib/features/manuscript.dart': No such file or directory
+import 'package:lisan/features/manuscript.dart';
+       ^
+test/manuscript_test.dart:15:11: Error: Method not found: 'Collation'.
+  final d=Collation();
+          ^^^^^^^^^
+test/manuscript_test.dart:20:21: Error: Undefined name 'ReadingLayer'.
+  for(final type in ReadingLayer.values){
+Formatted lib/features/manuscript.dart
+Formatted test/manuscript_test.dart
+Formatted 2 files (2 changed) in 0.04 seconds.
+00:00 +0: loading /workspace/lisan/apps/lisan/test/manuscript_test.dart
+00:00 +0: MAN01 exact point, independent layers, two images and renewed permission
+00:00 +1: page tap and exact return to the manuscript point
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:888:30)
+#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2389:32)
+  - textbox "test.book"
+playwright._impl._errors.TimeoutError: Locator.press: Timeout 12000ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="test.book").first
+
+Formatted 74 files (0 changed) in 0.30 seconds.
+Analyzing lisan...                                              
+No issues found! (ran in 2.0s)
+00:00 +0: loading /workspace/lisan/apps/lisan/test/sync_http_test.dart
+00:00 +0: /workspace/lisan/apps/lisan/test/sync_http_test.dart: HTTP grants bind owner and device, revocation, two persistent SQLite clients and offline removal
+00:00 +1: loading /workspace/lisan/apps/lisan/test/voice_test.dart
+00:01 +1: /workspace/lisan/apps/lisan/test/voice_test.dart: PCM window, valid WAV and out of range refusal
+00:01 +2: /workspace/lisan/apps/lisan/test/voice_test.dart: private take interrupted or deleted leaves no retained buffer
+00:01 +3: loading /workspace/lisan/apps/lisan/test/reader_test.dart
+00:02 +3: /workspace/lisan/apps/lisan/test/reader_test.dart: reading modes, selectable pointing, adjacent page and bookmark
+00:03 +4: loading /workspace/lisan/apps/lisan/test/manuscript_test.dart
+00:04 +4: /workspace/lisan/apps/lisan/test/manuscript_test.dart: MAN01 exact point, independent layers, two images and renewed permission
+00:04 +5: /workspace/lisan/apps/lisan/test/manuscript_test.dart: page tap and exact return to the manuscript point
+00:05 +6: loading /workspace/lisan/apps/lisan/test/clip_cleanup_test.dart
+00:06 +6: /workspace/lisan/apps/lisan/test/clip_cleanup_test.dart: temporary playback file removed on completion, cancel and playback error
+00:06 +7: loading /workspace/lisan/apps/lisan/test/lesson_flow_test.dart
+00:07 +7: /workspace/lisan/apps/lisan/test/lesson_flow_test.dart: offline supported lesson persists hint and feedback on disk
+00:09 +8: /workspace/lisan/apps/lisan/test/lesson_flow_test.dart: optional self-check stops; no recording and unknown distinct
+00:09 +9: loading /workspace/lisan/apps/lisan/test/sync_panel_test.dart
+00:09 +9: /workspace/lisan/apps/lisan/test/sync_panel_test.dart: no consent by default and preparing a note works offline
+00:11 +10: loading /workspace/lisan/apps/lisan/test/history_test.dart
+00:11 +10: /workspace/lisan/apps/lisan/test/history_test.dart: unknown date stays explicit and tapping opens the exact page
+00:12 +11: loading /workspace/lisan/apps/lisan/test/tutor_http_test.dart
+00:13 +11: /workspace/lisan/apps/lisan/test/tutor_http_test.dart: local HTTP contract, cache, private owner, model change and server outage
+00:13 +12: loading /workspace/lisan/apps/lisan/test/widget_test.dart
+00:14 +12: /workspace/lisan/apps/lisan/test/widget_test.dart: (setUpAll)
+00:14 +12: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 320.0 Brightness.dark at 200% with keyboard and Arabic
+00:15 +13: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 320.0 Brightness.light at 200% with keyboard and Arabic
+00:15 +14: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 768.0 Brightness.dark at 200% with keyboard and Arabic
+00:15 +15: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 768.0 Brightness.light at 200% with keyboard and Arabic
+00:15 +16: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 1440.0 Brightness.dark at 200% with keyboard and Arabic
+00:16 +17: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 1440.0 Brightness.light at 200% with keyboard and Arabic
+00:16 +18: /workspace/lisan/apps/lisan/test/widget_test.dart: (tearDownAll)
+00:16 +18: loading /workspace/lisan/apps/lisan/test/lexicon_test.dart
+00:16 +18: /workspace/lisan/apps/lisan/test/lexicon_test.dart: draft navigation: going roots, families and ambiguous sense
+00:18 +19: loading /workspace/lisan/apps/lisan/test/workshop_test.dart
+00:18 +19: /workspace/lisan/apps/lisan/test/workshop_test.dart: development workshop shows source, subject switch and passive rationale
+00:19 +20: loading /workspace/lisan/apps/lisan/test/two_days_test.dart
+00:20 +20: /workspace/lisan/apps/lisan/test/two_days_test.dart: real SQLite offline two-day session, review and assisted response
+00:22 +21: All tests passed!
+Compiling lib/main.dart for the Web...                             49.2s
+✓ Built build/web
+35 static files 1c2d39131d73f5b4fe3f68b8c5919531c5f8e748a25b8d72c0c4c8fd1fea60cc
+Offline Chromium 156.0.8078.79 opened local .book, exported page 2 bookmark with matching edition.

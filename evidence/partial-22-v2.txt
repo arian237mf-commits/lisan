@@ -1,0 +1,28 @@
+00:00 +0: loading test/workshop_sources_test.dart
+00:00 +0 -1: loading test/workshop_sources_test.dart [E]
+  Failed to load "test/workshop_sources_test.dart":
+  test/workshop_sources_test.dart:14:2: Error: 'WorkshopSources' isn't a type.
+   WorkshopSources read(Map data)=>WorkshopSources.read(data,{id:book});
+   ^^^^^^^^^^^^^^^
+  test/workshop_sources_test.dart:14:34: Error: Undefined name 'WorkshopSources'.
+00:00 +0: loading /workspace/lisan/apps/lisan/test/contrast_view_test.dart
+test/contrast_view_test.dart:4:8: Error: Error when reading 'lib/features/contrasts.dart': No such file or directory
+import 'package:lisan/features/contrasts.dart';
+       ^
+test/contrast_view_test.dart:10:12: Error: Undefined name 'WorkshopSources'.
+ final lab=WorkshopSources.read({'version':1,'paradigms':[],'contrasts':[
+Formatted test/workshop_sources_test.dart
+No issues found!
+00:01 +22: loading test/workshop_sources_test.dart
+00:01 +22: test/workshop_sources_test.dart: local paradigms and rhetoric are backed by retrievable spans on both sides
+00:01 +23: test/workshop_sources_test.dart: invalid source, duplicate form, empty corpus and missing contrast fail closed
+00:01 +31: All tests passed!
+Formatted test/contrast_view_test.dart
+No issues found! (ran in 1.4s)
+00:28 +27: loading /workspace/lisan/apps/lisan/test/contrast_view_test.dart
+00:28 +27: /workspace/lisan/apps/lisan/test/contrast_view_test.dart: two versions, reveal commentary and open its precise source
+00:34 +29: All tests passed!
+cc3b4a19eef50740281b3d589ecbcf250ca408a6459fc3cfba0a1b921af80f12  packages/learning_core/lib/src/workshop_sources.dart
+ba83a9644206784b69c39710d346d061d4901774c27079a98ee6c0f840c273aa  apps/lisan/lib/features/library.dart
+10305e036af64256931a29979676af7188eb1ae1ad0223016f4c16af8206ae14  apps/lisan/lib/features/contrasts.dart
+Personal-source interface. Synthetic literals only. No independent linguistic assessment of irregular forms or rhetoric, no educational package.

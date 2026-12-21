@@ -1,0 +1,44 @@
+00:00 +0: loading test/tutor_isolation_test.dart
+00:00 +0: same span at a replaced source never exposes a stale source through the cache
+00:00 +0 -1: same span at a replaced source never exposes a stale source through the cache [E]
+  Expected: <Instance of 'Citation'>
+    Actual: <Instance of 'Citation'>
+  
+  package:matcher                      expect
+  test/tutor_isolation_test.dart 12:2  main.<fn>
+  
+00:00 +0 -1: delivery after clearing the owner or changing provider is discarded
+00:00 +0 -2: delivery after clearing the owner or changing provider is discarded [E]
+  Expected: null
+    Actual: <Instance of 'Citation'>
+  
+  package:matcher                      expect
+  test/tutor_isolation_test.dart 21:2  main.<fn>
+  
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+Formatted test/tutor_isolation_test.dart
+No issues found!
+00:01 +24: loading test/tutor_isolation_test.dart
+00:01 +24: test/tutor_isolation_test.dart: same span at a replaced source never exposes a stale source through the cache
+00:01 +25: test/tutor_isolation_test.dart: delivery after clearing the owner or changing provider is discarded
+00:01 +26: test/tutor_isolation_test.dart: remote grant alone never includes conversation summaries or a shared hypothesis
+00:01 +29: All tests passed!
+test_damaged_scan_and_project_are_rejected (test_book.LocalImport.test_damaged_scan_and_project_are_rejected) ... ok
+test_invalid_inputs_and_no_active_markup (test_book.LocalImport.test_invalid_inputs_and_no_active_markup) ... ok
+test_scan_correct_anchor_and_private_roundtrip (test_book.LocalImport.test_scan_correct_anchor_and_private_roundtrip) ... ok
+test_txt_epub_pdf (test_book.LocalImport.test_txt_epub_pdf) ... ok
+test_matched_ids_and_independent_evidence_required (test_tutor_compare.PairedRuns.test_matched_ids_and_independent_evidence_required) ... ok
+test_unrated_cost_and_outcome_are_not_zero (test_tutor_compare.PairedRuns.test_unrated_cost_and_outcome_are_not_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.802s
+
+OK
+f30983b2b7d892f21888f77db938cfa9bf110a2d37fca4ee9c1dd7bea1a50263  packages/learning_core/lib/src/tutor.dart
+620913fcfe63b604ff08c3b8eb8fd1d7a8dbdbbd695b805ce7bf9f8149bd7366  tools/tutor_compare.py
+Synthetic provider and paired-run arithmetic only. No real lesson quality, model, or reviewer was assessed.

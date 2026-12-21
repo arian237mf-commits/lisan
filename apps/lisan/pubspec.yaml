@@ -1,0 +1,36 @@
+name: lisan
+description: Offline Persian companion for learning Arabic
+publish_to: none
+version: 0.1.0+1
+environment:
+  sdk: ^3.12.0
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  local_store:
+    path: ../../packages/local_store
+  learning_core:
+    path: ../../packages/learning_core
+  path_provider: ^2.1.6
+  file_picker: ^13.6.3
+  http: ^1.7.0
+  record: ^7.2.0
+  audioplayers: ^6.8.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/fonts/OFL.txt
+    - assets/fonts/Roboto_LICENSE.txt
+  fonts:
+    - family: NotoArabic
+      fonts:
+        - asset: assets/fonts/NotoSansArabic-Regular.ttf
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf

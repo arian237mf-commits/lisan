@@ -1,0 +1,47 @@
+AUD01 + AUD02 supplementary run, diagnostic only. No physical device.
+  Expected: <1920000>
+Expected: <1>
+  Actual: <0>
+Expected: <false>
+  Actual: <true>
+Expected: <1>
+  Actual: <0>
+Expected: <false>
+  Actual: <true>
+  /workspace/lisan/apps/lisan/test/voice_interruption_test.dart: a single large PCM chunk cannot exceed a minute or leave a partial sample
+  /workspace/lisan/apps/lisan/test/voice_interruption_test.dart: simulated interruption (inactive) releases input before retry and discards unfinished speech
+  /workspace/lisan/apps/lisan/test/voice_interruption_test.dart: simulated interruption (pausedByRecorder) releases input before retry and discards unfinished speech
+  /workspace/lisan/apps/lisan/test/voice_interruption_test.dart: simulated interruption (streamEnded) releases input before retry and discards unfinished speech
+  /workspace/lisan/apps/lisan/test/voice_interruption_test.dart: simulated interruption (streamError) releases input before retry and discards unfinished speech
+      - <flt-semantics id="flt-semantic-node-51"></flt-semantics> intercepts pointer events
+No issues found! (ran in 1.7s)
+00:19 +20: loading /workspace/lisan/apps/lisan/test/voice_interruption_test.dart
+00:20 +20: /workspace/lisan/apps/lisan/test/voice_interruption_test.dart: a single large PCM chunk cannot exceed a minute or leave a partial sample
+00:20 +21: /workspace/lisan/apps/lisan/test/voice_interruption_test.dart: simulated interruption (inactive) releases input before retry and discards unfinished speech
+00:21 +22: /workspace/lisan/apps/lisan/test/voice_interruption_test.dart: simulated interruption (pausedByRecorder) releases input before retry and discards unfinished speech
+00:21 +23: /workspace/lisan/apps/lisan/test/voice_interruption_test.dart: simulated interruption (streamEnded) releases input before retry and discards unfinished speech
+00:21 +24: /workspace/lisan/apps/lisan/test/voice_interruption_test.dart: simulated interruption (streamError) releases input before retry and discards unfinished speech
+00:21 +25: /workspace/lisan/apps/lisan/test/voice_interruption_test.dart: cancelled permission request cannot start late capture
+00:23 +27: All tests passed!
+cd apps/lisan && flutter test --no-pub -r expanded --concurrency=1
+tools/build_web.sh debug
+Compiling lib/main.dart for the Web...                             49.6s
+✓ Built build/web
+35 static files d6b36fd3df9e4e31d481a934839bb02398cb35a3af64c6c9f3f0fc97039b884b
+CHROME_EXECUTABLE=/usr/bin/chromium python3 -B tools/test_voice_web.py
+Chromium synthetic input only 156.0.8078.79 pointer
+Denied permission handled
+Wall times 0.75x / 1.25x (s): [2.508, 2.256]
+Cancel, capture, playback and deletion completed
+LISAN_VOICE_KEYS=1 CHROME_EXECUTABLE=/usr/bin/chromium python3 -B tools/test_voice_web.py
+Chromium synthetic input only 156.0.8078.79 keyboard
+Denied permission handled
+Wall times 0.75x / 1.25x (s): [2.441, 1.802]
+Cancel, capture, playback and deletion completed
+Wall time includes UI and scheduling. This does not measure pitch or certify a physical call.
+source checksums:
+ea1f6d485ba0d0474ed5efa4a50b9b8226386a67613ff996970ad8b62d8631d3  apps/lisan/lib/features/voice.dart
+b842fb5f79afa7a18e3f238992f8543cb83f780bdfed79406921838efdba9aca  apps/lisan/test/voice_interruption_test.dart
+6391d0757743ca376c29dd1f4c8b4109877b438601924684e5685832bae85a67  tools/test_voice_web.py
+ls: cannot access '/dev/snd': No such file or directory
+ls: cannot access '/dev/bus/usb': No such file or directory

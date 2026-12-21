@@ -1,0 +1,34 @@
++0 -1: loading test/review_test.dart [E]
+  Failed to load "test/review_test.dart":
+  test/review_test.dart:9:16: Error: Undefined name 'Review'.
+   final reviews=Review.replay(rows,plans(rows));
+                 ^^^^^^
+Formatted lib/src/review.dart
+Formatted test/review_test.dart
+Formatted 11 files (2 changed) in 0.03 seconds.
+Computing fixes in learning_core...
+Applying fixes...
+
+lib/src/review.dart
+  curly_braces_in_flow_control_structures - 1 fix
+
+1 fix made in 1 file.
+Formatted 11 files (0 changed) in 0.03 seconds.
+Analyzing learning_core...
+No issues found!
+00:00 +0: loading test/review_test.dart
+00:00 +0: test/review_test.dart: independent directions, due at UTC, zone change, repeat and resume
+00:00 +1: test/review_test.dart: same due cycle advances once, failure resets, no assisted advance
+00:00 +2: test/review_test.dart: retrieval contracts and missing audio
+00:00 +3: loading test/learning_core_test.dart
+00:00 +3: test/learning_core_test.dart: time budget changes only in the selected local profile
+00:00 +4: loading test/lesson_test.dart
+00:00 +4: test/lesson_test.dart: open development lesson, never release demo
+00:00 +5: test/lesson_test.dart: mandatory fields and invalid keys rejected
+00:00 +6: test/lesson_test.dart: production uses rubric rather than choice ids
+00:00 +7: test/lesson_test.dart: reserve families before derivation, even across A and B
+00:00 +8: loading test/replay_test.dart
+00:00 +8: test/replay_test.dart: 3 correct, 1 failure, hint, unknown, defect, technical, replay, help and incomplete
+00:00 +9: test/replay_test.dart: pre-hint suppresses family, post-hint preserves first miss, correction changes outcome once
+00:00 +10: test/replay_test.dart: six skill profiles with independent phoneme dimensions
+00:00 +11: All tests passed!

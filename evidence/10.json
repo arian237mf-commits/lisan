@@ -1,0 +1,17 @@
+{
+  "revision": "3533c98cbd81c66d",
+  "environment": "Debian 13 SQLite, Chromium headless IndexedDB, Flutter widget tests",
+  "input": "synthetic six-component rights manifest, short stream, cancelled, unsupported format, unknown right, bad digest, second version and recall",
+  "expected": "no partial activation, previous available, pinned session and invalid score removed",
+  "command": "packages/local_store: dart analyze && dart test test/sql_test.dart && dart test -p chrome test/web_test.dart; apps/lisan: flutter analyze --no-pub && flutter test --no-pub",
+  "initial": "AssetKind and AssetUse undefined",
+  "observed": "16 VM, 10 Chromium, 9 widgets passed. Only synthetic input. No real license or approval established.",
+  "rollback": "PackStore.rollback to retained authorized revision. Preserve event and recall history.",
+  "artifact": "evidence/run-10.txt",
+  "card": "10",
+  "criteria": {
+    "SRC01": "Six asset types and separate rights; display and store permitted in fixture, training unknown refused",
+    "SRC02": "Cancelled, short, bad format, wrong digest and unknown use kept rev1. Pinned session retained, rollback, recall, score exclusion and asset removal verified"
+  },
+  "status": "pass"
+}

@@ -1,0 +1,30 @@
++0 -1: loading test/replay_test.dart [E]
+  Failed to load "test/replay_test.dart":
+  test/replay_test.dart:11:54: Error: Undefined name 'EvidenceFlag'.
+   final m=Mastery.replay(rows,plans(rows),flags:{'e6':EvidenceFlag.technical,'e7':EvidenceFlag.disputed},errors:{'e3':Mistake.script});
+                                                       ^^^^^^^^^^^^
+Formatted lib/src/mastery.dart
+Formatted test/replay_test.dart
+Formatted 9 files (2 changed) in 0.03 seconds.
+Computing fixes in learning_core...
+Applying fixes...
+
+lib/src/mastery.dart
+  curly_braces_in_flow_control_structures - 4 fixes
+
+4 fixes made in 1 file.
+Formatted 9 files (0 changed) in 0.02 seconds.
+Analyzing learning_core...
+No issues found!
+00:00 +0: loading test/learning_core_test.dart
+00:00 +0: test/learning_core_test.dart: time budget changes only in the selected local profile
+00:00 +1: loading test/lesson_test.dart
+00:00 +1: test/lesson_test.dart: open development lesson, never release demo
+00:00 +2: test/lesson_test.dart: mandatory fields and invalid keys rejected
+00:00 +3: test/lesson_test.dart: production uses rubric rather than choice ids
+00:00 +4: test/lesson_test.dart: reserve families before derivation, even across A and B
+00:00 +5: loading test/replay_test.dart
+00:00 +5: test/replay_test.dart: 3 correct, 1 failure, hint, unknown, defect, technical, replay, help and incomplete
+00:00 +6: test/replay_test.dart: pre-hint suppresses family, post-hint preserves first miss, correction changes outcome once
+00:00 +7: test/replay_test.dart: six skill profiles with independent phoneme dimensions
+00:00 +8: All tests passed!

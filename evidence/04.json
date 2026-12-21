@@ -1,0 +1,17 @@
+{
+  "revision": "1c934021069f62e4",
+  "environment": "Debian 13, Dart 3.12, SQLite system, Chromium Headless Shell 156.0.8078.79",
+  "input": "exit 83 after insertion, duplicate, stale and changed writes, late grade, backward UTC, 5 key variants",
+  "expected": "single commit with cursor, reject conflicts, stable independent keys and corrections",
+  "command": "packages/local_store: dart analyze && dart test test/sql_test.dart && dart test -p chrome test/web_test.dart; packages/learning_core: dart analyze && dart test; apps/lisan: flutter test --no-pub",
+  "initial": "StudyEvent and observations missing; see load failures",
+  "observed": "12 VM, 6 browser, 5 domain, 6 widgets passed. Cache deletion real, quota error simulated. No installed app test.",
+  "rollback": "reopen 04; preserve database and use matching v2 reader. Never run fresh schema on existing DB.",
+  "artifact": "evidence/run-04.txt",
+  "card": "04",
+  "criteria": {
+    "DAT01": "Child exit and transaction interruption recovered, changed payload and stale write rejected, duplicate and wall clock tests passed",
+    "DAT02": "Five independent keys after reopen, six with owner in key test. Supersession chain and late grade replay once."
+  },
+  "status": "pass"
+}

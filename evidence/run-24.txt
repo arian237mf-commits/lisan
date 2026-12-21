@@ -1,0 +1,22 @@
++0 -1: loading test/lexicon_test.dart [E]
+  Failed to load "test/lexicon_test.dart":
+  test/lexicon_test.dart:5:10: Error: Method not found: 'Lexicon'.
+00:00 +0: loading /workspace/lisan/apps/lisan/test/lexicon_test.dart
+test/lexicon_test.dart:3:8: Error: Error when reading 'lib/features/lexicon.dart': No such file or directory
+import 'package:lisan/features/lexicon.dart';
+       ^
+/tmp/c24:Formatted lib/src/lexicon.dart
+/tmp/c24:Formatted test/lexicon_test.dart
+/tmp/c24:lib/src/lexicon.dart
+/tmp/c24:No issues found!
+/tmp/c24:00:00 +12: loading test/lexicon_test.dart
+/tmp/c24:00:00 +12: test/lexicon_test.dart: hard cycles rejected; semantic cycles allowed and bounded, sources mandatory
+/tmp/c24:00:00 +13: test/lexicon_test.dart: search every lexical field and provenance without mutating marks
+/tmp/c24:00:00 +21: All tests passed!
+/tmp/ui24final:Formatted lib/features/lexicon.dart
+/tmp/ui24final:Formatted test/lexicon_test.dart
+/tmp/ui24final:No issues found! (ran in 6.9s)
+/tmp/ui24final:00:06 +12: loading /workspace/lisan/apps/lisan/test/lexicon_test.dart
+/tmp/ui24final:00:07 +12: /workspace/lisan/apps/lisan/test/lexicon_test.dart: draft navigation: going roots, families and ambiguous sense
+/tmp/ui24final:00:11 +15: All tests passed!
+Draft examples only. Source pointers are to the kit design (docs/bridges.md 1–3). Not independently assessed Arabic or a verified dialect recording.

@@ -1,0 +1,46 @@
+11 partial - Flutter 3.44.0 / Dart 3.12 Debian. No physical device test.
+00:00 +0: loading /workspace/lisan/apps/lisan/test/voice_test.dart
+test/voice_test.dart:3:8: Error: Error when reading 'lib/features/voice.dart': No such file or directory
+import 'package:lisan/features/voice.dart';
+       ^
+test/voice_test.dart:8:13: Error: Method not found: 'wav'.
+Formatted test/clip_cleanup_test.dart
+Formatted 14 files (1 changed) in 0.14 seconds.
+Analyzing lisan...                                              
+No issues found! (ran in 11.4s)
+00:00 +0: loading /workspace/lisan/apps/lisan/test/voice_test.dart
+00:00 +0: /workspace/lisan/apps/lisan/test/voice_test.dart: PCM window, valid WAV and out of range refusal
+00:00 +1: /workspace/lisan/apps/lisan/test/voice_test.dart: private take interrupted or deleted leaves no retained buffer
+00:00 +2: loading /workspace/lisan/apps/lisan/test/clip_cleanup_test.dart
+00:00 +2: /workspace/lisan/apps/lisan/test/clip_cleanup_test.dart: temporary playback file removed on completion, cancel and playback error
+00:00 +3: loading /workspace/lisan/apps/lisan/test/lesson_flow_test.dart
+00:01 +3: /workspace/lisan/apps/lisan/test/lesson_flow_test.dart: offline supported lesson persists hint and feedback on disk
+00:03 +4: /workspace/lisan/apps/lisan/test/lesson_flow_test.dart: optional self-check stops; no recording and unknown distinct
+00:04 +5: loading /workspace/lisan/apps/lisan/test/widget_test.dart
+00:05 +5: /workspace/lisan/apps/lisan/test/widget_test.dart: (setUpAll)
+00:05 +5: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 320.0 Brightness.dark at 200% with keyboard and Arabic
+00:06 +6: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 320.0 Brightness.light at 200% with keyboard and Arabic
+00:06 +7: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 768.0 Brightness.dark at 200% with keyboard and Arabic
+00:07 +8: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 768.0 Brightness.light at 200% with keyboard and Arabic
+00:07 +9: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 1440.0 Brightness.dark at 200% with keyboard and Arabic
+00:07 +10: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 1440.0 Brightness.light at 200% with keyboard and Arabic
+00:07 +11: /workspace/lisan/apps/lisan/test/widget_test.dart: (tearDownAll)
+00:07 +11: loading /workspace/lisan/apps/lisan/test/two_days_test.dart
+00:08 +11: /workspace/lisan/apps/lisan/test/two_days_test.dart: real SQLite offline two-day session, review and assisted response
+00:10 +12: All tests passed!
+flutter devices
+Found 2 connected devices:
+  Linux (desktop) • linux  • linux-x64      • Debian GNU/Linux 13 (trixie) 6.18.64
+  Chrome (web)    • chrome • web-javascript • Chromium 156.0.8078.79
+
+/dev/snd absent
+/dev/bus/usb absent
+Missing AUD01 phone interruption, real capture, playback quality, pitch/speed and device cleanup. See tools/test_voice_web.py for synthetic test scope.
+Compiling lib/main.dart for the Web...                             46.4s
+✓ Built build/web
+35 static files 9a9bf63202b18f899e7bd1bfa4f0c9dfdb4589115fd6b045948aa2eb59f6c8e7
+CHROME_EXECUTABLE=/usr/bin/chromium python3 tools/test_voice_web.py
+Chromium synthetic input only 156.0.8078.79
+Denied permission handled
+Cancel, capture, playback and deletion completed
+Pointer targeting via Chromium semantics intercepted by flt-semantics on playback and deletion. Playback, compare, repeat and delete exercised with Enter. No physical-device assertion.

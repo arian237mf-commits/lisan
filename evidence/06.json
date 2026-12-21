@@ -1,0 +1,17 @@
+{
+  "revision": "38da722a3ee5443d",
+  "environment": "Debian 13 Dart 3.12.0",
+  "input": "3 passes, 1 failure, help, duplicate and invalid observations, 6 skills and 2 sounds",
+  "expected": "descriptive 4/6 from 4 samples; corrections once, empty=null",
+  "command": "packages/learning_core: dart format lib test bin && dart analyze && dart test -r expanded --concurrency=1",
+  "initial": "EvidenceFlag undefined",
+  "observed": "8 tests passed, no analyzer issues",
+  "rollback": "reopen 06 and rebuild projections from unchanged event log",
+  "artifact": "evidence/run-06.txt",
+  "card": "06",
+  "criteria": {
+    "LRN01": "Disjoint six skill profiles, phoneme keys, error category and event reference tested",
+    "LRN02": "4/6 assertion passed, six excluded attempts and duplicate ID ignored. Key invalidation leaves null"
+  },
+  "status": "pass"
+}

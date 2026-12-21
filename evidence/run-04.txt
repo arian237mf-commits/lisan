@@ -1,0 +1,58 @@
++0 -1: loading test/sql_test.dart [E]
+  Failed to load "test/sql_test.dart":
+  test/sql_test.dart:5:8: Error: Error when reading 'lib/local_store.dart': No such file or directory
+  import 'package:local_store/local_store.dart';
+         ^
+  test/contract.dart:6:1: Error: Type 'StudyEvent' not found.
++0 -1: loading test/sql_test.dart [E]
+  Failed to load "test/sql_test.dart":
+  test/contract.dart:60:16: Error: Method not found: 'observations'.
+   final grouped=observations(await store.history(),await store.plans());
+Standard Chromium stalled before test execution. Retested using Debian chromium-headless-shell, same version, isolated test profile.
+Chromium 156.0.8078.79
+Formatted test/contract.dart
+Formatted ../learning_core/lib/src/journal.dart
+Formatted 12 files (2 changed) in 0.03 seconds.
+Analyzing local_store...
+No issues found!
+00:00 +0: loading test/sql_test.dart
+00:00 +0: sense, rubric, direction, register and owner make distinct keys
+00:00 +1: real writer exits inside SQLite transaction
+00:02 +2: memory rebuild observations after reopening without collapse
+00:02 +3: memory rollback between event and cursor; reopen and retry once
+00:02 +4: memory different payload, stale slot, wrong parent or item cannot overwrite
+00:02 +5: memory rollback of wall clock keeps logical order, correction counted once
+00:02 +6: memory submitted state survives reopening and late grade is linked
+00:02 +7: sqlite file rebuild observations after reopening without collapse
+00:02 +8: sqlite file rollback between event and cursor; reopen and retry once
+00:02 +9: sqlite file different payload, stale slot, wrong parent or item cannot overwrite
+00:02 +10: sqlite file rollback of wall clock keeps logical order, correction counted once
+00:02 +11: sqlite file submitted state survives reopening and late grade is linked
+00:02 +12: All tests passed!
+00:00 +0: loading test/web_test.dart
+00:00 +0: IndexedDB rebuild observations after reopening without collapse
+00:00 +1: IndexedDB rollback between event and cursor; reopen and retry once
+00:00 +2: IndexedDB different payload, stale slot, wrong parent or item cannot overwrite
+00:00 +3: IndexedDB rollback of wall clock keeps logical order, correction counted once
+00:00 +4: IndexedDB submitted state survives reopening and late grade is linked
+00:00 +5: IndexedDB 1 MiB, Cache Storage eviction and simulated quota refusal
+00:00 +6: All tests passed!
+Analyzing learning_core...
+No issues found!
+00:00 +0: loading test/learning_core_test.dart
+00:00 +0: test/learning_core_test.dart: time budget changes only in the selected local profile
+00:00 +1: test/lesson_test.dart: open development lesson, never release demo
+00:00 +2: test/lesson_test.dart: mandatory fields and invalid keys rejected
+00:00 +3: test/lesson_test.dart: production uses rubric rather than choice ids
+00:00 +4: test/lesson_test.dart: reserve families before derivation, even across A and B
+00:00 +5: All tests passed!
+00:00 +0: loading /workspace/lisan/apps/lisan/test/widget_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: RTL 320.0 Brightness.dark at 200% with keyboard and Arabic
+00:00 +1: RTL 320.0 Brightness.light at 200% with keyboard and Arabic
+00:01 +2: RTL 768.0 Brightness.dark at 200% with keyboard and Arabic
+00:01 +3: RTL 768.0 Brightness.light at 200% with keyboard and Arabic
+00:01 +4: RTL 1440.0 Brightness.dark at 200% with keyboard and Arabic
+00:01 +5: RTL 1440.0 Brightness.light at 200% with keyboard and Arabic
+00:01 +6: (tearDownAll)
+00:01 +6: All tests passed!

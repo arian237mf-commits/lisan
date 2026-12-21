@@ -1,0 +1,66 @@
++0 -1: loading test/sql_test.dart [E]
+  Failed to load "test/sql_test.dart":
+  test/transfer.dart:8:23: Error: Type 'LocalLog' not found.
+  void transfers(Future<LocalLog> Function() open){
+00:00 +0: loading /workspace/lisan/apps/lisan/test/lesson_flow_test.dart
+00:00 +0: offline supported lesson persists hint and feedback on disk
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "انتقال و بازیابی": []>
+   Which: means none were found but one was expected
+Analyzing local_store...
+No issues found!
+00:00 +0: loading test/sql_test.dart
+00:00 +0: sense, rubric, direction, register and owner make distinct keys
+00:00 +1: real writer exits inside SQLite transaction
+00:04 +2: memory rebuild observations after reopening without collapse
+00:04 +3: memory rollback between event and cursor; reopen and retry once
+00:04 +4: memory different payload, stale slot, wrong parent or item cannot overwrite
+00:04 +5: memory rollback of wall clock keeps logical order, correction counted once
+00:04 +6: memory submitted state survives reopening and late grade is linked
+00:04 +7: sqlite file round trip, explicit preview, backup, repeated import, stale approval and rollback
+00:04 +8: sqlite file corrupt, traversal, unsupported and truncated import leave prior state
+00:05 +9: sqlite file v1 migration, separate notes, optional voice and restricted references only
+00:05 +10: sqlite file rebuild observations after reopening without collapse
+00:05 +11: sqlite file rollback between event and cursor; reopen and retry once
+00:05 +12: sqlite file different payload, stale slot, wrong parent or item cannot overwrite
+00:05 +13: sqlite file rollback of wall clock keeps logical order, correction counted once
+00:05 +14: sqlite file submitted state survives reopening and late grade is linked
+00:05 +15: All tests passed!
+00:00 +0: loading test/web_test.dart
+00:00 +0: IndexedDB round trip, explicit preview, backup, repeated import, stale approval and rollback
+00:00 +1: IndexedDB corrupt, traversal, unsupported and truncated import leave prior state
+00:00 +2: IndexedDB v1 migration, separate notes, optional voice and restricted references only
+00:00 +3: IndexedDB rebuild observations after reopening without collapse
+00:00 +4: IndexedDB rollback between event and cursor; reopen and retry once
+00:00 +5: IndexedDB different payload, stale slot, wrong parent or item cannot overwrite
+00:00 +6: IndexedDB rollback of wall clock keeps logical order, correction counted once
+00:00 +7: IndexedDB submitted state survives reopening and late grade is linked
+00:00 +8: IndexedDB 1 MiB, Cache Storage eviction and simulated quota refusal
+00:00 +9: All tests passed!
+Analyzing lisan...                                              
+No issues found! (ran in 8.9s)
+00:00 +0: loading /workspace/lisan/apps/lisan/test/lesson_flow_test.dart
+00:00 +0: /workspace/lisan/apps/lisan/test/lesson_flow_test.dart: offline supported lesson persists hint and feedback on disk
+00:01 +1: /workspace/lisan/apps/lisan/test/lesson_flow_test.dart: optional self-check stops; no recording and unknown distinct
+00:01 +2: loading /workspace/lisan/apps/lisan/test/widget_test.dart
+00:02 +2: /workspace/lisan/apps/lisan/test/widget_test.dart: (setUpAll)
+00:02 +2: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 320.0 Brightness.dark at 200% with keyboard and Arabic
+00:03 +3: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 320.0 Brightness.light at 200% with keyboard and Arabic
+00:03 +4: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 768.0 Brightness.dark at 200% with keyboard and Arabic
+00:03 +5: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 768.0 Brightness.light at 200% with keyboard and Arabic
+00:03 +6: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 1440.0 Brightness.dark at 200% with keyboard and Arabic
+00:03 +7: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 1440.0 Brightness.light at 200% with keyboard and Arabic
+00:04 +8: /workspace/lisan/apps/lisan/test/widget_test.dart: (tearDownAll)
+00:04 +8: loading /workspace/lisan/apps/lisan/test/two_days_test.dart
+00:04 +8: /workspace/lisan/apps/lisan/test/two_days_test.dart: real SQLite offline two-day session, review and assisted response
+00:06 +9: All tests passed!
+Compiling lib/main.dart for the Web...                             39.8s
+✓ Built build/web
+34 static files ffa2e8a513e83debd8d08048cfed5076291f335d40230392032909521f95dd61
+Chromium 156.0.8078.79
+Shell installed. Server stopped and browser offline.
+Feedback restored offline in new tab.
+Offline ZIP export verified independently.
+Next-day review, restored hint, assisted feedback. No external requests or page errors.

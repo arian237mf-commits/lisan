@@ -1,0 +1,17 @@
+{
+  "revision": "4c361fe3566e95b0",
+  "environment": "Dart 3.12, Debian SQLite, Chromium 156 IndexedDB and offline Flutter Web debug",
+  "input": "v1 transfer, current round trip, corrupt bytes, traversal, incompatible, stale snapshot, optional synthetic audio",
+  "expected": "trial validates before replacing; backup reverses replacement, no duplicate",
+  "command": "packages/local_store: dart analyze && dart test test/sql_test.dart && dart test -p chrome test/web_test.dart; apps/lisan: flutter analyze --no-pub && flutter test --no-pub; web build as README; python3 tools/web_journey.py",
+  "initial": "LocalLog and transfer control missing",
+  "observed": "15 VM, 9 IndexedDB, 9 widgets; offline ZIP independently read via Python zipfile. Native platform file dialogs untested.",
+  "rollback": "save full backup, preview and explicitly restore it; reopen 09 for implementation changes",
+  "artifact": "evidence/run-09.txt",
+  "card": "09",
+  "criteria": {
+    "DAT03": "Transfer v1 to v2, corrupt and stale refusal, failed transaction and rollback on both stores",
+    "DAT04": "ZIP bytes round trip, restricted pack IDs only, separate notes and optional synthetic voice, repeated import stable"
+  },
+  "status": "pass"
+}

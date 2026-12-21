@@ -1,0 +1,194 @@
+LISAN development regression. Linux x86_64. Local test fixtures only.
+Flutter 3.44.0 / Dart 3.12.0. Chromium 156.0.8078.79. No hardware or content certification.
+Browser tooling on first persistent installation lacked ICU data. Linked the matching system Chromium common files and repeated the suite.
++ python3 -B -m unittest discover -s tests -v
+test_bad_lesson (test_kit.Kit.test_bad_lesson) ... ok
+test_changed_artifact (test_kit.Kit.test_changed_artifact) ... ok
+test_changed_prerequisite (test_kit.Kit.test_changed_prerequisite) ... ok
+test_cli_templates (test_kit.Kit.test_cli_templates) ... ok
+test_duplicate_key (test_kit.Kit.test_duplicate_key) ... ok
+test_empty_title (test_kit.Kit.test_empty_title) ... ok
+test_full_route_and_final_release (test_kit.Kit.test_full_route_and_final_release) ... ok
+test_integrity (test_kit.Kit.test_integrity) ... ok
+test_missing_guide (test_kit.Kit.test_missing_guide) ... ok
+test_missing_last (test_kit.Kit.test_missing_last) ... ok
+test_missing_requirement (test_kit.Kit.test_missing_requirement) ... ok
+test_no_overwrite_under_lock (test_kit.Kit.test_no_overwrite_under_lock) ... ok
+test_path_and_criteria (test_kit.Kit.test_path_and_criteria) ... ok
+test_reused_artifact (test_kit.Kit.test_reused_artifact) ... ok
+test_transitions_and_cascade (test_kit.Kit.test_transitions_and_cascade) ... ok
+test_unready_active (test_kit.Kit.test_unready_active) ... ok
+test_wait_and_unblock (test_kit.Kit.test_wait_and_unblock) ... ok
+test_whitespace_artifact (test_kit.Kit.test_whitespace_artifact) ... ok
+test_atomic_rollback (test_kit.Store.test_atomic_rollback) ... ok
+test_attempt (test_kit.Store.test_attempt) ... ok
+test_graph (test_kit.Store.test_graph) ... ok
+test_pause_and_correction (test_kit.Store.test_pause_and_correction) ... ok
+test_sense_direction_rubric (test_kit.Store.test_sense_direction_rubric) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 4.954s
+
+OK
++ unshare -Urn python3 -B -m unittest discover -s tests/integration -v
+test_damaged_scan_and_project_are_rejected (test_book.LocalImport.test_damaged_scan_and_project_are_rejected) ... ok
+test_invalid_inputs_and_no_active_markup (test_book.LocalImport.test_invalid_inputs_and_no_active_markup) ... ok
+test_scan_correct_anchor_and_private_roundtrip (test_book.LocalImport.test_scan_correct_anchor_and_private_roundtrip) ... ok
+test_txt_epub_pdf (test_book.LocalImport.test_txt_epub_pdf) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.548s
+
+OK
++ dart format --output=none --set-exit-if-changed packages/learning_core/lib packages/learning_core/test packages/learning_core/bin packages/local_store/lib packages/local_store/test packages/local_store/bin apps/lisan/lib apps/lisan/test
+Formatted 74 files (0 changed) in 0.35 seconds.
++ cd packages/learning_core
++ dart analyze
+Analyzing learning_core...
+No issues found!
++ dart test -r expanded --concurrency=1
+00:00 +0: loading test/review_test.dart
+00:00 +0: test/review_test.dart: independent directions, due at UTC, zone change, repeat and resume
+00:00 +1: test/review_test.dart: same due cycle advances once, failure resets, no assisted advance
+00:00 +2: test/review_test.dart: retrieval contracts and missing audio
+00:00 +3: loading test/reader_test.dart
+00:00 +3: test/reader_test.dart: LIB02 separate marks, persistent exact notes and an optional vowel layer
+00:00 +4: test/reader_test.dart: LIB03 exact two-edition variant, separately attributed commentary, chronology and chain
+00:00 +5: loading test/learning_core_test.dart
+00:00 +5: test/learning_core_test.dart: time budget changes only in the selected local profile
+00:00 +6: loading test/lesson_test.dart
+00:00 +6: test/lesson_test.dart: open development lesson, never release demo
+00:00 +7: test/lesson_test.dart: mandatory fields and invalid keys rejected
+00:00 +8: test/lesson_test.dart: production uses rubric rather than choice ids
+00:00 +9: test/lesson_test.dart: reserve families before derivation, even across A and B
+00:00 +10: loading test/history_test.dart
+00:00 +10: test/history_test.dart: HIS01 alternatives retain distinct retrievable citations and objections
+00:00 +11: test/history_test.dart: HIS02 five distinct languages, stable ranges and unknown date apart
+00:00 +12: test/history_test.dart: no invented or mismatched reference, invalid direction or inverted dates
+00:00 +13: loading test/tutor_test.dart
+00:00 +13: test/tutor_test.dart: paid default zero and consent gate, budget, cache and reference revision
+00:00 +14: test/tutor_test.dart: offline failure, stale, false span, fabricated evidence, unrelated and conflicting claims abstain
+00:00 +15: test/tutor_test.dart: six bounded roles, memory removal, private cache, sealed keys and prompt isolation
+00:00 +16: test/tutor_test.dart: fixed support and abstention cases before and after cache, budget and handoff isolation
+00:00 +17: loading test/lexicon_test.dart
+00:00 +17: test/lexicon_test.dart: hard cycles rejected; semantic cycles allowed and bounded, sources mandatory
+00:00 +18: test/lexicon_test.dart: search every lexical field and provenance without mutating marks
+00:00 +19: loading test/replay_test.dart
+00:00 +19: test/replay_test.dart: 3 correct, 1 failure, hint, unknown, defect, technical, replay, help and incomplete
+00:00 +20: test/replay_test.dart: pre-hint suppresses family, post-hint preserves first miss, correction changes outcome once
+00:00 +21: test/replay_test.dart: six skill profiles with independent phoneme dimensions
+00:00 +22: loading test/workshop_test.dart
+00:00 +22: test/workshop_test.dart: change agent reselects agreement; passive promotes patient and explains role
+00:00 +23: test/workshop_test.dart: table overrides, alternative parses, translation both directions, sourced corrections
+00:00 +24: loading test/planner_test.dart
+00:01 +24: test/planner_test.dart: 60 and 15, memorization remains inside Quran
+00:01 +25: test/planner_test.dart: exact ten-minute pack, rights, media, duplicates, cooldown and prerequisites
+00:01 +26: All tests passed!
++ cd packages/local_store
++ dart analyze
+Analyzing local_store...
+No issues found!
++ dart test -r expanded --concurrency=1
+00:00 +0: loading test/sql_test.dart
+00:00 +0: test/sql_test.dart: sense, rubric, direction, register and owner make distinct keys
+00:00 +1: test/sql_test.dart: real writer exits inside SQLite transaction
+00:03 +2: test/sql_test.dart: memory rebuild observations after reopening without collapse
+00:03 +3: test/sql_test.dart: memory rollback between event and cursor; reopen and retry once
+00:03 +4: test/sql_test.dart: memory different payload, stale slot, wrong parent or item cannot overwrite
+00:03 +5: test/sql_test.dart: memory rollback of wall clock keeps logical order, correction counted once
+00:03 +6: test/sql_test.dart: memory submitted state survives reopening and late grade is linked
+00:04 +7: test/sql_test.dart: sqlite file verified staging, six rights ledgers, denied uses, rollback and recall survive reopen
+00:04 +8: test/sql_test.dart: sqlite file round trip, explicit preview, backup, repeated import, stale approval and rollback
+00:04 +9: test/sql_test.dart: sqlite file corrupt, traversal, unsupported and truncated import leave prior state
+00:04 +10: test/sql_test.dart: sqlite file v1 migration, separate notes, optional voice and restricted references only
+00:04 +11: test/sql_test.dart: sqlite file rebuild observations after reopening without collapse
+00:04 +12: test/sql_test.dart: sqlite file rollback between event and cursor; reopen and retry once
+00:04 +13: test/sql_test.dart: sqlite file different payload, stale slot, wrong parent or item cannot overwrite
+00:04 +14: test/sql_test.dart: sqlite file rollback of wall clock keeps logical order, correction counted once
+00:04 +15: test/sql_test.dart: sqlite file submitted state survives reopening and late grade is linked
+00:04 +16: loading test/sync_test.dart
+00:04 +16: test/sync_test.dart: memory SYN01 concurrency, clock, offline delete, stale reset and single scheduling
+00:04 +17: test/sync_test.dart: memory SYN02 authenticated identity, revoked grant, retry after lost ack and CAS
+00:04 +18: test/sync_test.dart: SQLite SYN01 concurrency, clock, offline delete, stale reset and single scheduling
+00:04 +19: test/sync_test.dart: SQLite SYN02 authenticated identity, revoked grant, retry after lost ack and CAS
+00:04 +20: loading test/edition_test.dart
+00:04 +20: test/edition_test.dart: changed byte, reordered reference, bad count and wrong edition refused
+00:04 +21: test/edition_test.dart: multiple marks, reversible search index, reviewed many-to-many spans, isolated mismatch
+00:04 +22: All tests passed!
++ dart test -r expanded -p chrome test/web_test.dart
+00:00 +0: loading test/web_test.dart
+00:00 +0: SYN01 concurrency, clock, offline delete, stale reset and single scheduling
+00:00 +1: SYN02 authenticated identity, revoked grant, retry after lost ack and CAS
+00:00 +2: IndexedDB verified staging, six rights ledgers, denied uses, rollback and recall survive reopen
+00:00 +3: IndexedDB round trip, explicit preview, backup, repeated import, stale approval and rollback
+00:00 +4: IndexedDB corrupt, traversal, unsupported and truncated import leave prior state
+00:00 +5: IndexedDB v1 migration, separate notes, optional voice and restricted references only
+00:00 +6: IndexedDB rebuild observations after reopening without collapse
+00:00 +7: IndexedDB rollback between event and cursor; reopen and retry once
+00:00 +8: IndexedDB different payload, stale slot, wrong parent or item cannot overwrite
+00:00 +9: IndexedDB rollback of wall clock keeps logical order, correction counted once
+00:00 +10: IndexedDB submitted state survives reopening and late grade is linked
+00:00 +11: IndexedDB 1 MiB, Cache Storage eviction and simulated quota refusal
+00:00 +12: All tests passed!
++ cd apps/lisan && flutter analyze --no-pub && flutter test --no-pub -r expanded --concurrency=1
+Formatted 74 files (0 changed) in 0.30 seconds.
+Analyzing lisan...                                              
+No issues found! (ran in 2.0s)
+00:00 +0: loading /workspace/lisan/apps/lisan/test/sync_http_test.dart
+00:00 +0: /workspace/lisan/apps/lisan/test/sync_http_test.dart: HTTP grants bind owner and device, revocation, two persistent SQLite clients and offline removal
+00:00 +1: loading /workspace/lisan/apps/lisan/test/voice_test.dart
+00:01 +1: /workspace/lisan/apps/lisan/test/voice_test.dart: PCM window, valid WAV and out of range refusal
+00:01 +2: /workspace/lisan/apps/lisan/test/voice_test.dart: private take interrupted or deleted leaves no retained buffer
+00:01 +3: loading /workspace/lisan/apps/lisan/test/reader_test.dart
+00:02 +3: /workspace/lisan/apps/lisan/test/reader_test.dart: reading modes, selectable pointing, adjacent page and bookmark
+00:03 +4: loading /workspace/lisan/apps/lisan/test/manuscript_test.dart
+00:04 +4: /workspace/lisan/apps/lisan/test/manuscript_test.dart: MAN01 exact point, independent layers, two images and renewed permission
+00:04 +5: /workspace/lisan/apps/lisan/test/manuscript_test.dart: page tap and exact return to the manuscript point
+00:05 +6: loading /workspace/lisan/apps/lisan/test/clip_cleanup_test.dart
+00:06 +6: /workspace/lisan/apps/lisan/test/clip_cleanup_test.dart: temporary playback file removed on completion, cancel and playback error
+00:06 +7: loading /workspace/lisan/apps/lisan/test/lesson_flow_test.dart
+00:07 +7: /workspace/lisan/apps/lisan/test/lesson_flow_test.dart: offline supported lesson persists hint and feedback on disk
+00:09 +8: /workspace/lisan/apps/lisan/test/lesson_flow_test.dart: optional self-check stops; no recording and unknown distinct
+00:09 +9: loading /workspace/lisan/apps/lisan/test/sync_panel_test.dart
+00:09 +9: /workspace/lisan/apps/lisan/test/sync_panel_test.dart: no consent by default and preparing a note works offline
+00:11 +10: loading /workspace/lisan/apps/lisan/test/history_test.dart
+00:11 +10: /workspace/lisan/apps/lisan/test/history_test.dart: unknown date stays explicit and tapping opens the exact page
+00:12 +11: loading /workspace/lisan/apps/lisan/test/tutor_http_test.dart
+00:13 +11: /workspace/lisan/apps/lisan/test/tutor_http_test.dart: local HTTP contract, cache, private owner, model change and server outage
+00:13 +12: loading /workspace/lisan/apps/lisan/test/widget_test.dart
+00:14 +12: /workspace/lisan/apps/lisan/test/widget_test.dart: (setUpAll)
+00:14 +12: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 320.0 Brightness.dark at 200% with keyboard and Arabic
+00:15 +13: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 320.0 Brightness.light at 200% with keyboard and Arabic
+00:15 +14: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 768.0 Brightness.dark at 200% with keyboard and Arabic
+00:15 +15: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 768.0 Brightness.light at 200% with keyboard and Arabic
+00:15 +16: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 1440.0 Brightness.dark at 200% with keyboard and Arabic
+00:16 +17: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 1440.0 Brightness.light at 200% with keyboard and Arabic
+00:16 +18: /workspace/lisan/apps/lisan/test/widget_test.dart: (tearDownAll)
+00:16 +18: loading /workspace/lisan/apps/lisan/test/lexicon_test.dart
+00:16 +18: /workspace/lisan/apps/lisan/test/lexicon_test.dart: draft navigation: going roots, families and ambiguous sense
+00:18 +19: loading /workspace/lisan/apps/lisan/test/workshop_test.dart
+00:18 +19: /workspace/lisan/apps/lisan/test/workshop_test.dart: development workshop shows source, subject switch and passive rationale
+00:19 +20: loading /workspace/lisan/apps/lisan/test/two_days_test.dart
+00:20 +20: /workspace/lisan/apps/lisan/test/two_days_test.dart: real SQLite offline two-day session, review and assisted response
+00:22 +21: All tests passed!
++ tools/build_web.sh debug
+Compiling lib/main.dart for the Web...                             49.2s
+✓ Built build/web
+35 static files 1c2d39131d73f5b4fe3f68b8c5919531c5f8e748a25b8d72c0c4c8fd1fea60cc
+127.0.0.1 - - [21/Dec/2026 02:43:56] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 02:43:56] "GET /offline.js HTTP/1.1" 200 -
++ python3 -B tools/web_journey.py
+Chromium 156.0.8078.79
+Shell installed. Server stopped and browser offline.
+Feedback restored offline in new tab.
+Offline ZIP export verified independently.
+Next-day review, restored hint, assisted feedback. No external requests or page errors.
++ python3 -B tools/test_library_web.py
+Offline Chromium 156.0.8078.79 opened local .book, exported page 2 bookmark with matching edition.
++ CHROME_EXECUTABLE=/usr/bin/chromium python3 -B tools/test_voice_web.py
+Chromium synthetic input only 156.0.8078.79
+Denied permission handled
+Cancel, capture, playback and deletion completed
+Audio exercise uses a fake stream and keyboard actions. No live microphone, phone interruption or pitch verification.
+39 cards; 81 criteria; 16 recorded done; structural checks only
+Blocked: 11 13 17 22

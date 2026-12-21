@@ -1,0 +1,17 @@
+{
+  "revision": "0507e5b4f5cb80bc",
+  "environment": "Debian 13 Dart 3.12, Flutter 3.44.0",
+  "input": "spec/lesson.json, missing fields and malformed variants, overlapping A/B and practice",
+  "expected": "reject invalid and draft release, allow dev, isolate forms",
+  "command": "packages/learning_core: dart analyze && dart test -r expanded; dart run bin/validate.dart [--development] ../../spec/lesson.json; apps/lisan: flutter test --no-pub -r expanded",
+  "initial": "Lesson absent, test failed to load",
+  "observed": "5 Dart and 6 Flutter passed. CLI dev accepted, release exit 1.",
+  "rollback": "reopen 03, revert Lesson export and validator; original sample unchanged",
+  "artifact": "evidence/run-03.txt",
+  "card": "03",
+  "criteria": {
+    "EDU01": "Every omitted sample field, duplicate, empty and unknown answer and release demo rejected",
+    "EDU02": "Choice and rubric contracts tested; stable family and repeated prompt collision tests passed. Semantic paraphrase review still manual."
+  },
+  "status": "pass"
+}

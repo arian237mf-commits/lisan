@@ -1,0 +1,32 @@
+QUR01 / QUR02 supplementary checks. No actual religious text or verified edition.
+00:00 +0: loading test/edition_review_test.dart
+00:00 +0 -1: loading test/edition_review_test.dart [E]
+  Failed to load "test/edition_review_test.dart":
+  test/edition_review_test.dart:17:16: Error: Undefined name 'EditionReview'.
+      expect(()=>EditionReview.check(pin()..remove(field),raw,map),throwsFormatException);
+                 ^^^^^^^^^^^^^
+3 fixes made in 2 files.
+Formatted 21 files (0 changed) in 0.06 seconds.
+Analyzing local_store...
+No issues found!
+00:00 +0: loading test/edition_test.dart
+00:00 +0: test/edition_test.dart: changed byte, reordered reference, bad count and wrong edition refused
+00:00 +1: test/edition_test.dart: multiple marks, reversible search index, reviewed many-to-many spans, isolated mismatch
+00:00 +2: test/edition_review_test.dart: only a separate pin with declared uses admits a full edition
+00:00 +3: test/edition_review_test.dart: missing, stale, partial, repeated or reordered links fail closed without changing source
+00:00 +4: All tests passed!
+00:00 +0: loading /workspace/lisan/apps/lisan/test/stacked_marks_test.dart
+00:00 +0: kit grammar token with combining marks, rendered unchanged and distinct from index
+00:00 +1: All tests passed!
+Analyzing lisan...                                              
+No issues found! (ran in 1.0s)
+CLI synthetic source {"1:1":"a b"} and 2 spans, then stale mapping, then source changed to a c.
+expected 0 actual 0 {"structuralOnly":true,"references":1,"aligned":1,"hidden":[]} 
+expected 2 actual 2 {"structuralOnly":true,"references":1,"aligned":0,"hidden":["1:1"]} 
+expected 1 actual 1  Rejected source, edition pin, size or permissions.
+Diagnostic images: grammar token from docs/content.md and its search key. NotoArabic via flutter_tester only.
+66a0535fb4a85a6e939fa38897db333058e81aac1fa7f08ff49aa662442d6377  evidence/stacked-13.png
+e810165b209952e79bc1fee26fee60bb91a2a7440c282747e089ac6aaab98408  evidence/simple-13.png
+ed0312f5e75b0e17736fa878202235c5a0f74c266159051ec7001ad40da99be5  packages/local_store/bin/verify_edition.dart
+0ed3684a9820ad0c2f4614dcd5b599c2df38e1579766607cf4cbd6e5e54f90ce  packages/local_store/lib/src/edition.dart
+66c1ef9d3ca0c2da289173dec1c84309b3451233bff45afd5957badb2b7f6ef2  apps/lisan/test/stacked_marks_test.dart

@@ -1,0 +1,12 @@
++0 -1: loading test/edition_test.dart [E]
+  Failed to load "test/edition_test.dart":
+  test/edition_test.dart:10:2: Error: 'EditionPin' isn't a type.
+   EditionPin pin(List<int> bytes)=>EditionPin(id:'fixture',revision:'test-only',script:'mock',numbering:'test',basmala:'not-applicable',checksum:sha256.convert(bytes).toString(),counts:[2],approval:'fixture only');
+Analyzing local_store...
+No issues found!
+00:00 +0: loading test/edition_test.dart
+00:00 +0: changed byte, reordered reference, bad count and wrong edition refused
+00:00 +1: multiple marks, reversible search index, reviewed many-to-many spans, isolated mismatch
+00:00 +2: All tests passed!
+packages/local_store: dart test -r expanded test/edition_test.dart
+Latin combining marks only. No approved source file, checksum, license, or reviewer. Tanzil terms request blocked at proxy (CONNECT 403). Whole-edition and glyph inspection NOT RUN.

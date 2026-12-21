@@ -1,0 +1,166 @@
+{
+  "01": {
+    "note": "ممیزی ثبت شد. ۲۳ آزمون کیت گذشت. آزمون بسترها جداست.",
+    "status": "done",
+    "evidence": "evidence/01.json",
+    "files": {
+      "evidence/01.json": "216be564a433b5f7554fad4e96ffedac107578f6157a10b3bc27778dafd67411",
+      "artifact": "1f094ca819ba690e347a419cec372e54889f3e71c1ae4fed9f504a3bfbda2020"
+    }
+  },
+  "02": {
+    "note": "دامنه و شش آزمون رابط گذشت. اجرای مستقیم لینوکس در انتظار دسترسی به موتور.",
+    "status": "done",
+    "evidence": "evidence/02.json",
+    "files": {
+      "evidence/02.json": "ecd3745200311acdc3828888b68c43d21103d8a0f853920ec9b5cfb12b4a46f9",
+      "artifact": "30cf29109a203b8a407f62a30732edcc61bae7d55ed84fa1349c3d1586bbb8cd"
+    }
+  },
+  "03": {
+    "note": "اعتبارسنج درس و جداسازی بانک گذشت. هیچ درس منتشرشده‌ای تأیید نشد.",
+    "status": "done",
+    "evidence": "evidence/03.json",
+    "files": {
+      "evidence/03.json": "daa3933188c0264de4742c103dafd1236b9eef8dbfa4f8e05e5d5dab776670a1",
+      "artifact": "7ec07b4e975f5677caa4d7c5ddd511b23c32fcb4353ffd4604a1b2058b9e0235"
+    }
+  },
+  "04": {
+    "note": "آزمون حافظه، SQLite و IndexedDB گذشت. آزمون شش دستگاه انجام نشده.",
+    "status": "done",
+    "evidence": "evidence/04.json",
+    "files": {
+      "evidence/04.json": "213e7a24866db50927ce444b6266e5e404458b7a6410828c514a0d29740fadbb",
+      "artifact": "75b8b5dcb5a6a80785f4208afbeaac191ab0f78c4526828d29b4cd007918ffc4"
+    }
+  },
+  "05": {
+    "note": "۸ آزمون رابط گذشت. جلسهٔ نمونه و خودسنجی بدون نمره. صوت واقعی هنوز موجود نیست.",
+    "status": "done",
+    "evidence": "evidence/05.json",
+    "files": {
+      "evidence/05.json": "7f006efd999b3f316452fb05fb33eed18cd15c6004fb4307e03ec2219d89320e",
+      "artifact": "60be05b073efa03686b4ab2e477cfecff1063e27716e275da05d8dfc6401b104"
+    }
+  },
+  "06": {
+    "note": "بازپخش و شاخص توصیفی ۴ از ۶ آزموده شد.",
+    "status": "done",
+    "evidence": "evidence/06.json",
+    "files": {
+      "evidence/06.json": "22ade61f2cb752bf98cdaa2834c6f1360fe6cf5eadf5499349495869a3fb898a",
+      "artifact": "cdd0386e5c5fada34eb3a1db77b4df991f875a13d5773c07f936388ed8d8501f"
+    }
+  },
+  "07": {
+    "note": "مرور جهت‌دار با الگوریتم موقت ۱،۳،۷،۱۴ روز آزموده شد.",
+    "status": "done",
+    "evidence": "evidence/07.json",
+    "files": {
+      "evidence/07.json": "52247df74ce48c853bd4c366d3a17ac4dcb9adf073ae7f4e0b90f4e36cd3b799",
+      "artifact": "12989322d5f57fb6c4ef915d09ad8e9bc875f0069cd9d53fa1d8791993233185"
+    }
+  },
+  "08": {
+    "note": "دو روز تمرین توسعه با SQLite و وب آفلاین گذشت. روز بعد با ساعت کنترل‌شده.",
+    "status": "done",
+    "evidence": "evidence/08.json",
+    "files": {
+      "evidence/08.json": "fc8ec93f2a2c1e10f97fc98e8dd4672ad77761160f0397e120484a65c64f8478",
+      "artifact": "381c45c55beffb0202aefbdd7a22026b1d152794c5b341b5fad6dc98dee45521"
+    }
+  },
+  "09": {
+    "note": "انتقال و بازیابی تراکنشی گذشت. خروجی وب آفلاین با zipfile کنترل شد.",
+    "status": "done",
+    "evidence": "evidence/09.json",
+    "files": {
+      "evidence/09.json": "7e4eb6a3a51b3ba97298180ca9f23520ff7d606ed3b6984a76f691c7ad94dbf2",
+      "artifact": "9a20ac68944f8b81f9a24639de7c4a91605743cc871b3cc2636332099fe5ccb7"
+    }
+  },
+  "10": {
+    "note": "آزمون نصب، بازگشت و ابطال امتیاز با دادهٔ ساختگی گذشت.",
+    "status": "done",
+    "evidence": "evidence/10.json",
+    "files": {
+      "evidence/10.json": "dbd30bd26c4a3d103cd24a181bc91e7c51a0c7d7740f10c8ad65aa289ee01de9",
+      "artifact": "db42910858b5f259fa9af98c0f10cbed42d342cd066fa615b3b1d067eb035530"
+    }
+  },
+  "11": {
+    "note": "۶ آزمون جدید شامل وقفهٔ شبیه‌سازی‌شده و سقف یک دقیقه گذشت. کنترل محدوده، سرعت، پخش و حذف با کلیک و صفحه‌کلید و ورودی مصنوعی مرورگر گذشت.",
+    "status": "blocked",
+    "unblock": "گوشی واقعی با رضایت ضبط برای بررسی تماس ورودی، سرعت و زیروبمی، لغو و پاک‌سازی باقی‌مانده."
+  },
+  "13": {
+    "note": "پیش‌بررسی محلی کل ارجاعات و نگاشت اضافه شد. ۴ آزمون ذخیره و آزمون تصویر واژهٔ غیرقرآنی گذشت. نسخهٔ واقعی بررسی نشده است.",
+    "status": "blocked",
+    "unblock": "اصل مجاز حفص، فراداده و هش مستقل، نگاشت تأییدشده و بازبینی تمام نسخه و تصویر علائم واقعی."
+  },
+  "17": {
+    "note": "۳ آزمون تازهٔ حافظه، پاسخ دیررس و حریم مقصد و ۲ آزمون مقایسهٔ زوجی گذشت. سنجش روی مدل و ارزیاب واقعی انجام نشد.",
+    "status": "blocked",
+    "unblock": "مدل مجاز و قابل اجرا، مجموعهٔ ثابت و ارزیابی مستقل تناسب بغدادی، استناد و انتقال یادگیری در دو اجرای واقعی."
+  },
+  "22": {
+    "note": "کارگاه منبع‌دار با صورت‌های صرفی و دو عبارت و توضیح صفحه‌دار آزموده شد. دادهٔ آزمون نمادین است.",
+    "status": "blocked",
+    "unblock": "نمونه‌های واقعی دارای مجوز و شواهد صفحه‌دار و بازبینی مستقل برای صرف نامنظم و دسته‌های بلاغت و سنجش آموزشی آن‌ها."
+  },
+  "24": {
+    "note": "جست‌وجو، گراف و نمایش مثال‌های توسعه آزموده شدند. دادهٔ زبانی مجوز انتشار ندارد.",
+    "status": "done",
+    "evidence": "evidence/24.json",
+    "files": {
+      "evidence/24.json": "699fe10fb70943e3aecf38ad6f8a1e18fc5d91598948b015084bce6e9fdf4d0d",
+      "artifact": "d12cba494f4538900e3153f03702e6ddca22739019c0d085e0fa65f259e85ce4"
+    }
+  },
+  "28": {
+    "note": "آزمون‌های ورود محلی و OCR گذشت. محدودیت دقت در شاهد ثبت شد.",
+    "status": "done",
+    "evidence": "evidence/28.json",
+    "files": {
+      "evidence/28.json": "3db9166f0938b8fd9f78dddb165e132f4a0166218313546d886d0f978ce3d693",
+      "artifact": "1c30b187af244bc5f189056be1ab4cbfcc3e0dafc0cb4609c198055c685f8b92"
+    }
+  },
+  "26": {
+    "note": "ثبت و مقایسهٔ شاهدهای پروندهٔ محلی و پیمایش به اصل آزموده شد. محتوای علمی تأیید نشده است.",
+    "status": "done",
+    "evidence": "evidence/26.json",
+    "files": {
+      "evidence/26.json": "07efad31ce905c1609e07d8d1ed0776b4eb40d77f2d90b41591c79e8329a7a42",
+      "artifact": "4bc09905dc8a500e8c4e05a6ac756eddb4b8ffdb2d5d222527fa5f3ae2223ea7"
+    }
+  },
+  "29": {
+    "note": "حالت‌های مطالعه، بازیابی دفتر و تمایز نسخه‌ها و شارح در آزمون نرم‌افزار گذشت.",
+    "status": "done",
+    "evidence": "evidence/29.json",
+    "files": {
+      "evidence/29.json": "5e7c401013642859a1906265741b7c69dbc58aa998537ba63604bf5338e109fe",
+      "artifact": "b63e718a5e44ee1e4ac336e5d213c316a4c28afe7a2e40603de7fe7662f41dfa"
+    }
+  },
+  "32": {
+    "note": "پروتکل روی دو دستگاه منطقی و خدمت محلی آزموده شد. بدون ارزیابی شبکهٔ عمومی یا سخت‌افزار مستقل.",
+    "status": "done",
+    "evidence": "evidence/32.json",
+    "files": {
+      "evidence/32.json": "f8c0940ebc93e49b5efae26588fd68e624084b5c27bd3605c917ac6a464ef184",
+      "artifact": "634a8325c5b0be7b38cb5d73a4aaa3e1ef068da1250878fde71e29ed1f9fe84a"
+    }
+  },
+  "37": {
+    "note": "ضبط مستقل، کنترل هش و اجازهٔ محلی و بازگشت به مختصات تصویر در ویجت آزموده شد. نمونهٔ علمی منتشر نشده است.",
+    "status": "done",
+    "evidence": "evidence/37.json",
+    "files": {
+      "evidence/37.json": "8963cadb480594d043a4c9fc928c173aa3ad4185661fc7af673a55ae2571a4f0",
+      "artifact": "eb11e7452159208f43489a645ee50de0a2e35d4fa389ed59a264478658c23491"
+    }
+  }
+}

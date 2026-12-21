@@ -1,0 +1,64 @@
+test_book (unittest.loader._FailedTest.test_book) ... ERROR
+
+======================================================================
+ERROR: test_book (unittest.loader._FailedTest.test_book)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_book
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/lisan/tests/integration/test_book.py", line 7, in <module>
+    from tools.book import load_book, read_project, save_project, preview_html
+ModuleNotFoundError: No module named 'tools.book'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+test_damaged_scan_and_project_are_rejected (test_book.LocalImport.test_damaged_scan_and_project_are_rejected) ... FAIL
+test_invalid_inputs_and_no_active_markup (test_book.LocalImport.test_invalid_inputs_and_no_active_markup) ... ok
+test_scan_correct_anchor_and_private_roundtrip (test_book.LocalImport.test_scan_correct_anchor_and_private_roundtrip) ... FAIL
+test_txt_epub_pdf (test_book.LocalImport.test_txt_epub_pdf) ... ok
+
+======================================================================
+FAIL: test_damaged_scan_and_project_are_rejected (test_book.LocalImport.test_damaged_scan_and_project_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lisan/tests/integration/test_book.py", line 92, in test_damaged_scan_and_project_are_rejected
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_scan_correct_anchor_and_private_roundtrip (test_book.LocalImport.test_scan_correct_anchor_and_private_roundtrip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/lisan/tests/integration/test_book.py", line 65, in test_scan_correct_anchor_and_private_roundtrip
+    self.assertIn('LISAN',page.raw)
+AssertionError: 'LISAN' not found in 'LIAN BOOK 123'
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.601s
+
+FAILED (failures=2)
+test_damaged_scan_and_project_are_rejected (test_book.LocalImport.test_damaged_scan_and_project_are_rejected) ... ok
+test_invalid_inputs_and_no_active_markup (test_book.LocalImport.test_invalid_inputs_and_no_active_markup) ... ok
+test_scan_correct_anchor_and_private_roundtrip (test_book.LocalImport.test_scan_correct_anchor_and_private_roundtrip) ... ok
+test_txt_epub_pdf (test_book.LocalImport.test_txt_epub_pdf) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.723s
+
+OK
+
+----------------------------------------------------------------------
+Ran 23 tests in 4.493s
+
+OK
+pango-view -q --font="DejaVu Sans 40" --text="آزمون کتاب ۱۲۳" --margin=32 -o /tmp/p28.png
+fas+ara raw: ازمون کتاب ۱۲۳ boxes: 12
+separate correction: آزمون کتاب ۱۲۳

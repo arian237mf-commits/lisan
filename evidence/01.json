@@ -1,0 +1,17 @@
+{
+  "revision": "kit-v2/audit-1",
+  "environment": "Debian 13 x86_64 Python 3.12.14",
+  "input": "empty branch work + kit v2",
+  "expected": "six build paths or obstacles, separate rights and review gaps",
+  "command": "git status -sb; git grep --no-index -i axiom -- tools spec tests; flutter --version; flutter doctor -v; python3 tests/check_audit.py; python3 -B -m unittest discover -s tests -v",
+  "initial": "AssertionError: missing target and rights audit; no flutter on PATH",
+  "observed": "23 kit tests OK; coverage check and manual review of six rows, tools and supplied inventory. No deployment tested.",
+  "rollback": "reopen 01 and repeat host audit; remove local SDK from PATH",
+  "artifact": "evidence/audit-01.md",
+  "card": "01",
+  "criteria": {
+    "ORG01": "No AXIOM dependency, login or external schema in kit",
+    "ORG02": "Six hosts and gaps for licensing, Baghdadi audio, Quran and review individually recorded"
+  },
+  "status": "pass"
+}

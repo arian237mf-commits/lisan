@@ -1,0 +1,18 @@
+{
+  "revision": "f227b8ed76c11956",
+  "environment": "Debian 13 Flutter 3.44.0 flutter_tester with temporary SQLite and in-memory self-check",
+  "input": "fresh profile; skip check; show hint, dispose/reopen, wrong then correct, switch and pause; stop optional check",
+  "expected": "resume hint, help flag, separate unknown/noMic, no login or remote dependency",
+  "command": "apps/lisan: flutter test --no-pub -r expanded && flutter analyze --no-pub",
+  "initial": "store injection missing; generic FilledButton finder ambiguous after addition",
+  "observed": "8 tests passed. Debug visual practice, optional self-report only; no audio, content validation or device claim.",
+  "rollback": "reopen 05, restore prior shell preserving db",
+  "artifact": "evidence/run-05.txt",
+  "card": "05",
+  "criteria": {
+    "USR01": "Skipped assessment and entered letter exercise with instruction before response",
+    "USR02": "Closed SQLite and recreated widget with hint preserved. Unknown and noMic distinct and ungraded",
+    "USR03": "Budget, remaining and reason on Today, switch, pause and resume tested. No debt"
+  },
+  "status": "pass"
+}

@@ -1,0 +1,101 @@
++0 -1: loading test/reader_test.dart [E]
+  Failed to load "test/reader_test.dart":
+  test/reader_test.dart:11:15: Error: Method not found: 'ReadingDesk'.
+     final desk=ReadingDesk();
+                ^^^^^^^^^^^
+  test/reader_test.dart:12:23: Error: Undefined name 'MarkKind'.
+     for(final kind in [MarkKind.note,MarkKind.bookmark,MarkKind.highlight,MarkKind.dictionary]){
+                        ^^^^^^^^
+  test/reader_test.dart:12:37: Error: Undefined name 'MarkKind'.
+00:00 +0: loading /workspace/lisan/apps/lisan/test/reader_test.dart
+test/reader_test.dart:4:8: Error: Error when reading 'lib/features/reader.dart': No such file or directory
+import 'package:lisan/features/reader.dart';
+       ^
+test/reader_test.dart:9:10: Error: Method not found: 'ReadingDesk'.
+ final d=ReadingDesk()..add(ReadingMark(MarkKind.pointing,PageCitation(book,1,0,'ب'),'بَ'));
+         ^^^^^^^^^^^
+Formatted 23 files (0 changed) in 0.12 seconds.
+Computing fixes in learning_core...
+Nothing to fix!
+Formatted 23 files (0 changed) in 0.05 seconds.
+Analyzing learning_core...
+No issues found!
+00:00 +0: loading test/review_test.dart
+00:00 +0: test/review_test.dart: independent directions, due at UTC, zone change, repeat and resume
+00:00 +1: test/review_test.dart: same due cycle advances once, failure resets, no assisted advance
+00:00 +2: test/review_test.dart: retrieval contracts and missing audio
+00:00 +3: loading test/reader_test.dart
+00:00 +3: test/reader_test.dart: LIB02 separate marks, persistent exact notes and an optional vowel layer
+00:00 +4: test/reader_test.dart: LIB03 exact two-edition variant, separately attributed commentary, chronology and chain
+00:00 +5: loading test/learning_core_test.dart
+00:00 +5: test/learning_core_test.dart: time budget changes only in the selected local profile
+00:00 +6: loading test/lesson_test.dart
+00:00 +6: test/lesson_test.dart: open development lesson, never release demo
+00:00 +7: test/lesson_test.dart: mandatory fields and invalid keys rejected
+00:00 +8: test/lesson_test.dart: production uses rubric rather than choice ids
+00:00 +9: test/lesson_test.dart: reserve families before derivation, even across A and B
+00:00 +10: loading test/history_test.dart
+00:00 +10: test/history_test.dart: HIS01 alternatives retain distinct retrievable citations and objections
+00:00 +11: test/history_test.dart: HIS02 five distinct languages, stable ranges and unknown date apart
+00:00 +12: test/history_test.dart: no invented or mismatched reference, invalid direction or inverted dates
+00:00 +13: loading test/tutor_test.dart
+00:00 +13: test/tutor_test.dart: paid default zero and consent gate, budget, cache and reference revision
+00:00 +14: test/tutor_test.dart: offline failure, stale, false span, fabricated evidence, unrelated and conflicting claims abstain
+00:00 +15: test/tutor_test.dart: six bounded roles, memory removal, private cache, sealed keys and prompt isolation
+00:00 +16: test/tutor_test.dart: fixed support and abstention cases before and after cache, budget and handoff isolation
+00:00 +17: loading test/lexicon_test.dart
+00:00 +17: test/lexicon_test.dart: hard cycles rejected; semantic cycles allowed and bounded, sources mandatory
+00:00 +18: test/lexicon_test.dart: search every lexical field and provenance without mutating marks
+00:00 +19: loading test/replay_test.dart
+00:01 +19: test/replay_test.dart: 3 correct, 1 failure, hint, unknown, defect, technical, replay, help and incomplete
+00:01 +20: test/replay_test.dart: pre-hint suppresses family, post-hint preserves first miss, correction changes outcome once
+00:01 +21: test/replay_test.dart: six skill profiles with independent phoneme dimensions
+00:01 +22: loading test/workshop_test.dart
+00:01 +22: test/workshop_test.dart: change agent reselects agreement; passive promotes patient and explains role
+00:01 +23: test/workshop_test.dart: table overrides, alternative parses, translation both directions, sourced corrections
+00:01 +24: loading test/planner_test.dart
+00:01 +24: test/planner_test.dart: 60 and 15, memorization remains inside Quran
+00:01 +25: test/planner_test.dart: exact ten-minute pack, rights, media, duplicates, cooldown and prerequisites
+00:01 +26: All tests passed!
+Formatted lib/features/library.dart
+Formatted 25 files (1 changed) in 0.13 seconds.
+Computing fixes in lisan...
+Applying fixes...
+
+lib/features/library.dart
+  curly_braces_in_flow_control_structures - 1 fix
+
+1 fix made in 1 file.
+Formatted 25 files (0 changed) in 0.07 seconds.
+Analyzing lisan...                                              
+No issues found! (ran in 1.8s)
+00:00 +0: loading /workspace/lisan/apps/lisan/test/voice_test.dart
+00:00 +0: /workspace/lisan/apps/lisan/test/voice_test.dart: PCM window, valid WAV and out of range refusal
+00:00 +1: /workspace/lisan/apps/lisan/test/voice_test.dart: private take interrupted or deleted leaves no retained buffer
+00:00 +2: loading /workspace/lisan/apps/lisan/test/reader_test.dart
+00:00 +2: /workspace/lisan/apps/lisan/test/reader_test.dart: reading modes, selectable pointing, adjacent page and bookmark
+00:01 +3: loading /workspace/lisan/apps/lisan/test/clip_cleanup_test.dart
+00:02 +3: /workspace/lisan/apps/lisan/test/clip_cleanup_test.dart: temporary playback file removed on completion, cancel and playback error
+00:02 +4: loading /workspace/lisan/apps/lisan/test/lesson_flow_test.dart
+00:02 +4: /workspace/lisan/apps/lisan/test/lesson_flow_test.dart: offline supported lesson persists hint and feedback on disk
+00:04 +5: /workspace/lisan/apps/lisan/test/lesson_flow_test.dart: optional self-check stops; no recording and unknown distinct
+00:04 +6: loading /workspace/lisan/apps/lisan/test/history_test.dart
+00:05 +6: /workspace/lisan/apps/lisan/test/history_test.dart: unknown date stays explicit and tapping opens the exact page
+00:06 +7: loading /workspace/lisan/apps/lisan/test/tutor_http_test.dart
+00:06 +7: /workspace/lisan/apps/lisan/test/tutor_http_test.dart: local HTTP contract, cache, private owner, model change and server outage
+00:06 +8: loading /workspace/lisan/apps/lisan/test/widget_test.dart
+00:07 +8: /workspace/lisan/apps/lisan/test/widget_test.dart: (setUpAll)
+00:07 +8: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 320.0 Brightness.dark at 200% with keyboard and Arabic
+00:07 +9: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 320.0 Brightness.light at 200% with keyboard and Arabic
+00:08 +10: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 768.0 Brightness.dark at 200% with keyboard and Arabic
+00:08 +11: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 768.0 Brightness.light at 200% with keyboard and Arabic
+00:08 +12: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 1440.0 Brightness.dark at 200% with keyboard and Arabic
+00:08 +13: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 1440.0 Brightness.light at 200% with keyboard and Arabic
+00:08 +14: /workspace/lisan/apps/lisan/test/widget_test.dart: (tearDownAll)
+00:08 +14: loading /workspace/lisan/apps/lisan/test/lexicon_test.dart
+00:09 +14: /workspace/lisan/apps/lisan/test/lexicon_test.dart: draft navigation: going roots, families and ambiguous sense
+00:10 +15: loading /workspace/lisan/apps/lisan/test/workshop_test.dart
+00:10 +15: /workspace/lisan/apps/lisan/test/workshop_test.dart: development workshop shows source, subject switch and passive rationale
+00:11 +16: loading /workspace/lisan/apps/lisan/test/two_days_test.dart
+00:12 +16: /workspace/lisan/apps/lisan/test/two_days_test.dart: real SQLite offline two-day session, review and assisted response
+00:13 +17: All tests passed!

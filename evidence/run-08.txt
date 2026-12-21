@@ -1,0 +1,69 @@
++0 -1: loading test/planner_test.dart [E]
+  Failed to load "test/planner_test.dart":
+  test/planner_test.dart:5:9: Error: Method not found: 'DayPlan'.
+   expect(DayPlan(Budget.normal).minutes,[20,15,15,10]);
+00:00 +0: loading /workspace/lisan/apps/lisan/test/two_days_test.dart
+test/two_days_test.dart:17:61: Error: No named parameter with the name 'now'.
+ await t.pumpWidget(Lisan(store:store,budget:MemoryBudget(),now:()=>now));
+                                                            ^^^
+Formatted lib/src/planner.dart
+Formatted test/planner_test.dart
+Formatted 13 files (2 changed) in 0.04 seconds.
+Computing fixes in learning_core...
+Applying fixes...
+
+lib/src/planner.dart
+  curly_braces_in_flow_control_structures - 1 fix
+
+1 fix made in 1 file.
+Formatted 13 files (0 changed) in 0.03 seconds.
+Analyzing learning_core...
+No issues found!
+00:00 +0: loading test/review_test.dart
+00:00 +0: test/review_test.dart: independent directions, due at UTC, zone change, repeat and resume
+00:00 +1: test/review_test.dart: same due cycle advances once, failure resets, no assisted advance
+00:00 +2: test/review_test.dart: retrieval contracts and missing audio
+00:00 +3: loading test/learning_core_test.dart
+00:00 +3: test/learning_core_test.dart: time budget changes only in the selected local profile
+00:00 +4: loading test/lesson_test.dart
+00:00 +4: test/lesson_test.dart: open development lesson, never release demo
+00:00 +5: test/lesson_test.dart: mandatory fields and invalid keys rejected
+00:00 +6: test/lesson_test.dart: production uses rubric rather than choice ids
+00:00 +7: test/lesson_test.dart: reserve families before derivation, even across A and B
+00:00 +8: loading test/replay_test.dart
+00:00 +8: test/replay_test.dart: 3 correct, 1 failure, hint, unknown, defect, technical, replay, help and incomplete
+00:00 +9: test/replay_test.dart: pre-hint suppresses family, post-hint preserves first miss, correction changes outcome once
+00:00 +10: test/replay_test.dart: six skill profiles with independent phoneme dimensions
+00:00 +11: loading test/planner_test.dart
+00:00 +11: test/planner_test.dart: 60 and 15, memorization remains inside Quran
+00:00 +12: test/planner_test.dart: exact ten-minute pack, rights, media, duplicates, cooldown and prerequisites
+00:00 +13: All tests passed!
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+00:00 +0: loading /workspace/lisan/apps/lisan/test/lesson_flow_test.dart
+00:00 +0: /workspace/lisan/apps/lisan/test/lesson_flow_test.dart: offline supported lesson persists hint and feedback on disk
+00:01 +1: /workspace/lisan/apps/lisan/test/lesson_flow_test.dart: optional self-check stops; no recording and unknown distinct
+00:01 +2: loading /workspace/lisan/apps/lisan/test/widget_test.dart
+00:02 +2: /workspace/lisan/apps/lisan/test/widget_test.dart: (setUpAll)
+00:02 +2: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 320.0 Brightness.dark at 200% with keyboard and Arabic
+00:03 +3: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 320.0 Brightness.light at 200% with keyboard and Arabic
+00:03 +4: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 768.0 Brightness.dark at 200% with keyboard and Arabic
+00:03 +5: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 768.0 Brightness.light at 200% with keyboard and Arabic
+00:03 +6: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 1440.0 Brightness.dark at 200% with keyboard and Arabic
+00:03 +7: /workspace/lisan/apps/lisan/test/widget_test.dart: RTL 1440.0 Brightness.light at 200% with keyboard and Arabic
+00:03 +8: /workspace/lisan/apps/lisan/test/widget_test.dart: (tearDownAll)
+00:03 +8: loading /workspace/lisan/apps/lisan/test/two_days_test.dart
+00:04 +8: /workspace/lisan/apps/lisan/test/two_days_test.dart: real SQLite offline two-day session, review and assisted response
+00:05 +9: All tests passed!
+Analyzing lisan...                                              
+No issues found! (ran in 9.4s)
+Compiling lib/main.dart for the Web...                             37.0s
+✓ Built build/web
+34 static files b27abd9ca09e46ddd34acec67fad066fd1855638fa68373828fbbfe11789fb20
+Web engine matching SDK, verified layer:
+verified sha256:5d49dc7c5a6526cbe8ced1ddbbfcf85a5e56305070476f78596e9410f93fe3af
+First browser run requested external fallback fonts. Added local Roboto. Root HTML dir=rtl displaced the semantic hint target outside the viewport (x=697 for width 440). Kept Flutter RTL, removed duplicate HTML direction; regenerated shell and tested again.
+34 static files d2fc2534960f023893fd5e011505a297fb92558a931c7d0a3602a9b633cc9146
+Chromium 156.0.8078.79
+Shell installed. Server stopped and browser offline.
+Feedback restored offline in new tab.
+Next-day review, restored hint, assisted feedback. No external requests or page errors.

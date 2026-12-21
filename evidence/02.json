@@ -1,0 +1,18 @@
+{
+  "revision": "658fd4ad511d4a3a",
+  "environment": "Debian 13 x64 / Flutter 3.44.0 Dart 3.12.0 flutter_tester",
+  "input": "2 themes x 3 widths at 200%, Tab Enter, in-memory budget",
+  "expected": "six targets in CI and tree, RTL and working keyboard time selector, independent Dart tests",
+  "command": "packages/learning_core: dart analyze && dart test; apps/lisan: flutter analyze --no-pub && flutter test --no-pub -r expanded && flutter build bundle --debug --no-pub && du -sb build/flutter_assets",
+  "initial": "Missing Lisan and MemoryBudget, 320px off-screen example",
+  "observed": "1 domain and 6 widget checks passed, clean analysis. Linux runner artifact download 403. CI not executed.",
+  "rollback": "reopen 02, revert shell and pin together",
+  "artifact": "evidence/run-02.txt",
+  "card": "02",
+  "criteria": {
+    "APP01": "Matched all six CI targets to generated runners; no device claim",
+    "APP02": "Six cases passed, RTL Persian, combining marks, isolated nested Latin, font scaling, keyboard",
+    "APP03": "Pure Dart memory isolation passed. Debug assets 61038266 bytes"
+  },
+  "status": "pass"
+}

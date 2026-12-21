@@ -1,0 +1,19 @@
++0 -1: loading test/workshop_test.dart [E]
+  Failed to load "test/workshop_test.dart":
+  test/workshop_test.dart:4:14: Error: Method not found: 'Noun'.
+   const agent=Noun('S','S-obj','sg','جایگاه یک');
+00:00 +0: loading /workspace/lisan/apps/lisan/test/workshop_test.dart
+test/workshop_test.dart:3:8: Error: Error when reading 'lib/features/workshop.dart': No such file or directory
+import 'package:lisan/features/workshop.dart';
+/tmp/green22:No issues found!
+/tmp/green22:00:00 +15: loading test/workshop_test.dart
+/tmp/green22:00:00 +15: test/workshop_test.dart: change agent reselects agreement; passive promotes patient and explains role
+/tmp/green22:00:00 +16: test/workshop_test.dart: table overrides, alternative parses, translation both directions, sourced corrections
+/tmp/green22:00:00 +19: All tests passed!
+/tmp/ui22:Formatted lib/features/workshop.dart
+/tmp/ui22:Formatted test/workshop_test.dart
+/tmp/ui22:No issues found! (ran in 8.3s)
+/tmp/ui22:00:06 +12: loading /workspace/lisan/apps/lisan/test/workshop_test.dart
+/tmp/ui22:00:06 +12: /workspace/lisan/apps/lisan/test/workshop_test.dart: development workshop shows source, subject switch and passive rationale
+/tmp/ui22:00:09 +14: All tests passed!
+Dart / Flutter debug. Symbolic test paradigms, not attestation. Kit draft from docs/content.md and docs/bridges.md only. Missing reviewed irregular examples and rhetoric corpus.

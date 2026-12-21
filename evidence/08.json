@@ -1,0 +1,18 @@
+{
+  "revision": "34833ca2d15fa1e0",
+  "environment": "Debian 13 Flutter 3.44.0, isolated loopback SQLite flutter_tester; Chromium Headless Shell 156 IndexedDB and service worker",
+  "input": "10-minute 6 vs 5+5, 60/15 plans; first miss, close, reopen, next UTC day, hint",
+  "expected": "5+5 preferred. Offline feedback survives. Due review after 24h, hint no independent score",
+  "command": "packages/learning_core: dart analyze && dart test; apps/lisan: unshare -Urn bash -c \"ip link set lo up && flutter test --no-pub -r expanded --concurrency=1\"; flutter build web --debug --no-web-resources-cdn --no-pub; root: python3 tools/offline.py && python3 tools/web_journey.py",
+  "initial": "Missing DayPlan and clock injection. Initial browser run exposed remote fallback and displaced semantic control",
+  "observed": "13 domain, 9 widgets and Chromium server-off journey passed with controlled date. Local development exercise only.",
+  "rollback": "reopen 08; revert shell and rebuild offline cache, retain IndexedDB",
+  "artifact": "evidence/run-08.txt",
+  "card": "08",
+  "criteria": {
+    "TIM01": "60 and 15 distributions verified, optional memorization inside budget",
+    "TIM02": "5+5 won. Duplicate, unlicensed, unmet requirement and absent media excluded",
+    "TIM03": "External network isolated for widget suite; browser offline and server stopped for feedback, reopening, next day and assisted response"
+  },
+  "status": "pass"
+}
