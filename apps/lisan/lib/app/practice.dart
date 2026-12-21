@@ -3,6 +3,7 @@ import 'package:learning_core/learning_core.dart';
 import 'package:local_store/local_store.dart';
 import 'demo.dart';
 import 'script_deck.dart';
+part 'script_path.dart';
 
 /// Session snapshots point to immutable plan items by id. The event cursor is
 /// always relative to its original plan, even when the catalog order changes.
@@ -16,17 +17,25 @@ class Practice {
   Session? session;
   Map<String, dynamic> state = {};
   final due = <int>[];
-  DateTime? nextDue;
+  DateTime? nextDue, nextRecovery;
+  final recovery = <int>[];
+  final queue = RecoveryQueue();
+  late final byId = {for (final (i, l) in lessons.indexed) l.id: i};
+  late final sequence = List<int>.generate(lessons.length, (i) => i)
+    ..sort((a, b) {
+      final delta = (meta(a)['rank'] as int).compareTo(meta(b)['rank']);
+      return delta != 0 ? delta : lessons[a].id.compareTo(lessons[b].id);
+    });
   bool _writing = false, _visible = true;
 
-  Practice(this.store, this.budget, this.now, {String source = demoJson})
+  Practice(this.store, this.budget, this.now, {String source = pathJson})
     : lessons = parseScript(source);
 
   SessionPlan get plan => session!.plan;
   bool get reviewing => plan.id != _base.id;
-  int get index =>
-      state['id'] == null ? 0 : lessons.indexWhere((l) => l.id == state['id']);
-  Lesson get current => lessons[index];
+  int get index => state['id'] == null ? first : byId[state['id']] ?? -1;
+  Lesson get current =>
+      recovering ? retryLesson(lessons[index]) : lessons[index];
   ChoiceKey get key => current.answers as ChoiceKey;
   bool get active => ['lesson', 'teach'].contains(state['screen']);
   bool get completed => state['screen'] == 'summary';
@@ -35,7 +44,8 @@ class Practice {
   Map get results => state['results'] ?? const {};
   int get elapsed => (state['ms'] as int? ?? 0) + timer.elapsedMilliseconds;
   int? get dueIndex => due.firstOrNull;
-  int count(String result) => results.values.where((r) => r == result).length;
+  int count(String result) =>
+      route.where((i) => results[lessons[i].id] == result).length;
   StudyItem _item(Lesson lesson) => StudyItem.lesson(lesson, 'starter-dev');
 
   void visible(bool value) {
@@ -70,7 +80,7 @@ class Practice {
         'script-v2:$n',
         'local',
         now().timeZoneName,
-        '0.2.0',
+        '0.3.0',
         n,
         items,
       );
@@ -95,16 +105,37 @@ class Practice {
         final original = await store.resume(old.id);
         if (original.last != null) {
           state = await _read(original);
+          if (old.version == '0.2.0' || old.id == 'starter-v1') {
+            state['legacy'] = true;
+            state['introduced'] = {
+              ...taught(state),
+              if (state['started'] == true || state['screen'] == 'lesson')
+                lessons[first].id,
+            }.toList();
+            if (state['screen'] == 'lesson' || state['screen'] == 'summary') {
+              state['introduced'] = {...taught(state), current.id}.toList();
+            }
+            state['day'] = dayOf(index);
+          }
           budget.select(state['short'] == true ? Budget.short : Budget.normal);
-          if (completed && results.length < lessons.length) {
+          if (completed && !dayDone) {
             state['screen'] = 'home';
-            _move(state, lessons.indexWhere((l) => !results.containsKey(l.id)));
+            move(
+              state,
+              route.firstWhere((i) => !results.containsKey(lessons[i].id)),
+            );
             state['pausedScreen'] = state['screen'];
             state['screen'] = 'home';
           }
           await save('migrate');
         }
       }
+    }
+    if (active &&
+        (!eligible(index, state) ||
+            (state['screen'] == 'lesson' &&
+                !taught(state).contains(current.id)))) {
+      await save('align');
     }
     final reviews = [
       ..._ordered(plans, 'starter-v1'),
@@ -130,33 +161,41 @@ class Practice {
       throw LogConflict();
     }
     if (s['id'] != null && s['id'] != original.id) throw LogConflict();
-    if (!old.plan.id.startsWith('starter-v1')) return s;
-    // Legacy index belongs to the stored plan. Never use it on the new list.
+    if (s.containsKey('detail')) return s;
     s['id'] = original.id;
     s['started'] =
+        s['started'] == true ||
         s['action'] == 'pause' ||
         s['screen'] == 'lesson' ||
         s.containsKey('index');
     s.remove('index');
-    final families = <String>{};
-    final results = <String, String>{};
+    final families = <String>{}, asked = <String>{}, hints = <String>{};
     final answers = <String, String>{};
-    final hints = <String>{};
+    s['results'] = <String, String>{};
     for (final e in await store.history()) {
       if (e.session != old.plan.id || e.item == null) continue;
       final id = e.item!.id;
-      families.add(e.item!.family);
-      if (e.kind == ActionKind.hint) hints.add(id);
+      if (e.kind == ActionKind.hint) {
+        asked.add(id);
+        if (jsonDecode(e.data)['action'] == 'hint') hints.add(id);
+      }
+      s['asked'] = asked.toList();
       if (e.kind == ActionKind.attempt) {
         final value = jsonDecode(e.data)['answer'] as String;
         answers[id] = value;
-        _record(results, id, e.result!, e.help, value);
+        _record(
+          s,
+          id,
+          value == '?' ? Outcome.unknown : e.result!,
+          value,
+          e.help || families.contains(e.item!.family),
+        );
       }
+      families.add(e.item!.family);
     }
     return {
       ...s,
       'families': families.toList(),
-      'results': results,
       'answers': answers,
       'hints': hints.toList(),
     };
@@ -185,6 +224,14 @@ class Practice {
         : <String, EvidenceFlag>{};
     final schedule = Review.replay(history, await store.plans(), flags: flags);
     final times = <int, DateTime>{};
+    final scheduled = {
+      for (final l in lessons)
+        if (schedule.containsKey((key: _item(l).key(_base.owner), sound: null)))
+          l.id,
+    };
+    queue.replay(history, flags, scheduled);
+    recovery.clear();
+    nextRecovery = null;
     final lastPractice = <String, DateTime>{};
     for (final e in history) {
       if (e.kind == ActionKind.attempt &&
@@ -195,6 +242,14 @@ class Practice {
     final instant = now().toUtc();
     DateTime? future;
     for (final (i, lesson) in lessons.indexed) {
+      final retry = queue.at(lesson.id);
+      if (retry != null) {
+        if (!retry.isAfter(instant)) {
+          recovery.add(i);
+        } else if (nextRecovery == null || retry.isBefore(nextRecovery!)) {
+          nextRecovery = retry;
+        }
+      }
       final key = _item(lesson).key(_base.owner);
       final at = schedule[(key: key, sound: null)]?.due;
       if (at == null) continue;
@@ -219,14 +274,22 @@ class Practice {
             ? x.compareTo(y)
             : a.compareTo(b);
       });
+    recovery.sort((a, b) {
+      final order = queue
+          .at(lessons[a].id)!
+          .compareTo(queue.at(lessons[b].id)!);
+      return order != 0
+          ? order
+          : sequence.indexOf(a).compareTo(sequence.indexOf(b));
+    });
     nextDue = future;
   }
 
-  Future<void> beginReview() async {
+  Future<void> beginReview({bool remedial = false}) async {
     if (reviewing || _writing) return;
     await refresh();
-    final i = dueIndex;
-    if (i == null) return;
+    final i = remedial ? recovery.firstOrNull : dueIndex;
+    if (i == null || !eligible(i, state)) return;
     if (active) await save('pause');
     final previous = _ordered(await store.plans(), 'script-review');
     final turn = previous.isEmpty ? 1 : _turn(previous.last.id) + 1;
@@ -241,7 +304,9 @@ class Practice {
     await store.begin(next);
     final initial = {
       'id': lessons[i].id,
-      'action': 'review',
+      'action': remedial ? 'recover' : 'review',
+      'mode': remedial ? 'recovery' : 'review',
+      'day': dayOf(i),
       'screen': 'lesson',
       'ms': 0,
       'short': budget.current == Budget.short,
@@ -261,38 +326,9 @@ class Practice {
     _use(Session(next, start), initial);
   }
 
-  static void _record(
-    Map<String, String> results,
-    String id,
-    Outcome result,
-    bool help,
-    String choice,
-  ) {
-    if (results[id] == 'independent' || results[id] == 'assisted') return;
-    if (result == Outcome.pass) {
-      results[id] = help ? 'assisted' : 'independent';
-    } else if (choice == '?' || result == Outcome.unknown) {
-      results.putIfAbsent(id, () => 'unknown');
-    } else {
-      results[id] = 'failed';
-    }
-  }
-
-  void _move(Map<String, dynamic> target, int i) {
-    final id = lessons[i].id;
-    target['id'] = id;
-    target['answer'] = target['answers']?[id];
-    target['hint'] = (target['hints'] as List? ?? []).contains(id);
-    target['explain'] = false;
-    target['screen'] =
-        lessons[i].toJson()["day"] == 2 &&
-            !(target['introduced'] as List? ?? []).contains(id)
-        ? 'teach'
-        : 'lesson';
-  }
-
   Future<void> save(String action, {String? choice}) async {
     if (_writing) return;
+    if (action == 'recover') return beginReview(remedial: true);
     _writing = true;
     try {
       await _save(action, choice);
@@ -329,19 +365,36 @@ class Practice {
         if (n == 4) next['screen'] = 'home';
       case 'stop':
         next['screen'] = 'home';
+      case 'align':
+        move(next, index);
       case 'revisit':
         if (!completed || reviewing) return;
-        _move(next, 0);
-        next['screen'] = 'lesson';
-        break;
-      case 'start':
-        if (completed) return;
+        move(next, route.first);
+      case 'advance':
+        final d = nextDay;
+        if (!completed || reviewing || d == null) return;
+        next['legacy'] = false;
+        next['dayStart'] = next['ms'];
         next['started'] = true;
-        next['screen'] = state['pausedScreen'] ?? 'lesson';
-        next.remove('pausedScreen');
+        move(
+          next,
+          group(d).firstWhere((i) => !results.containsKey(lessons[i].id)),
+        );
+      case 'start':
+        if (completed || active) return;
+        if (!reviewing && !eligible(index, next)) {
+          move(next, index);
+        } else if (next['pausedScreen'] != null) {
+          next['screen'] = next.remove('pausedScreen');
+        } else if (!reviewing && !taught(next).contains(current.id)) {
+          move(next, index, home: index == first);
+        } else {
+          next['screen'] = 'lesson';
+        }
+        next['started'] = true;
       case 'ready':
-        if (state['screen'] != 'teach') return;
-        next['introduced'] = [...?state['introduced'] as List?, current.id];
+        if (state['screen'] != 'teach' || !eligible(index, state)) return;
+        next['introduced'] = {...taught(next), current.id}.toList();
         next['screen'] = 'lesson';
       case 'pause':
         if (!active) return;
@@ -351,31 +404,55 @@ class Practice {
         next['screen'] = 'home';
       case 'next':
       case 'switch':
-        if (!active || reviewing) return;
-        final destination =
-            Iterable.generate(
-                  lessons.length,
-                  (n) => (index + n + 1) % lessons.length,
-                )
-                .where(
-                  (i) =>
-                      action == 'switch' || !results.containsKey(lessons[i].id),
-                )
-                .firstOrNull;
-        if (destination == null) return;
-        _move(next, destination);
+        if (!active ||
+            reviewing ||
+            (action == 'next' && state['answer'] == null)) {
+          return;
+        }
+        final i = destination(switching: action == 'switch');
+        if (i == null) return;
+        move(next, i);
+      case 'piece':
+        if (state['screen'] != 'lesson' ||
+            !pieces.contains(choice) ||
+            piece == choice) {
+          return;
+        }
+        if (piece == null) {
+          next['piece'] = choice;
+        } else {
+          final assembled = '$piece$choice';
+          final response = key.options.entries
+              .singleWhere((e) => e.value == assembled)
+              .key;
+          return _save('answer', response);
+        }
+      case 'resetBuild':
+        next.remove('piece');
       case 'hint':
       case 'explain':
         if (state['screen'] != 'lesson') return;
         kind = ActionKind.hint;
         help = true;
         next[action] = true;
+        next['asked'] = {...?state['asked'] as List?, current.id}.toList();
         if (action == 'hint') {
           next['hints'] = {...?state['hints'] as List?, current.id}.toList();
         }
         families.add(current.family);
       case 'answer':
-        if (state['screen'] != 'lesson' || state['answer'] == choice) return;
+        if (state['screen'] != 'lesson' ||
+            choice == null ||
+            (!reviewing &&
+                (!eligible(index, state) ||
+                    !taught(state).contains(current.id)))) {
+          return;
+        }
+        if (state['answer'] == choice) {
+          if (piece != null) return _save('resetBuild', null);
+          return;
+        }
+        next.remove('piece');
         if (choice != '?' && !key.options.containsKey(choice)) {
           throw ArgumentError();
         }
@@ -389,15 +466,10 @@ class Practice {
             : Outcome.fail;
         next['answer'] = choice;
         next['answers'] = {...?state['answers'] as Map?, current.id: choice};
-        final records = Map<String, String>.from(results);
-        _record(records, current.id, outcome, help, choice!);
-        next['results'] = records;
+        _record(next, current.id, outcome, choice, help);
         families.add(current.family);
       case 'finish':
-        if (!active ||
-            (reviewing
-                ? state['answer'] == null
-                : results.length != lessons.length)) {
+        if (!active || (reviewing ? state['answer'] == null : !dayDone)) {
           return;
         }
         kind = ActionKind.finish;
@@ -430,6 +502,7 @@ class Practice {
       data: jsonEncode(next),
       help: help,
       result: outcome,
+      practiceOnly: recovering && kind == ActionKind.attempt,
     );
     await store.appendOnce(event);
     final exitReview = reviewing && kind == ActionKind.finish;

@@ -69,7 +69,15 @@ void main() {
       expect(p.state['answer'], 'b');
       expect(p.helped, isTrue);
       await p.save('answer', choice: 'a');
-      expect(p.count('assisted'), 2);
+      expect(
+        p.count('assisted') + p.count('related') + p.count('corrected'),
+        2,
+      );
+      expect(p.count('assisted'), 0);
+      expect(p.count('related'), 1);
+      expect(p.count('corrected'), 1);
+      expect(p.report(0), contains('اولین تلاش نادرست'));
+      expect(p.report(0), contains('اصلاح شد'));
       final mastery = Mastery.replay(await log.history(), await log.plans());
       expect(
         mastery.values.expand((v) => v.accepted).single.result,
@@ -102,7 +110,19 @@ void main() {
       q = await open(jsonEncode(rows));
       expect(q.state['answer'], 'a');
       await q.save('next');
+      expect(q.current.id, 'L0.1.d1.dot');
+      for (
+        var n = 0;
+        n < q.lessons.length && q.current.id != 'L0.1.d2.extra';
+        n++
+      ) {
+        expect(q.eligible(q.index, q.state), isTrue);
+        if (q.state['screen'] == 'teach') await q.save('ready');
+        await q.save('answer', choice: q.key.accepted.single);
+        await q.save('next');
+      }
       expect(q.current.id, 'L0.1.d2.extra');
+      expect(q.taught(q.state), contains('L0.1.d2.ta'));
       expect(q.state['answer'], isNull);
       expect(q.lessons, hasLength(7));
     },

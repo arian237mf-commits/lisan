@@ -90,7 +90,7 @@ class _TodayState extends State<Today> with WidgetsBindingObserver {
     ticker = Timer.periodic(const Duration(seconds: 1), (_) {
       final p = practice;
       if (p == null || busy || !foreground || covered) return;
-      if (p.nextDue != null && !p.nextDue!.isAfter(widget.now().toUtc())) {
+      if (p.nextWake != null && !p.nextWake!.isAfter(widget.now().toUtc())) {
         updateDue();
       }
       if (practice?.active == true) setState(() {});
@@ -196,7 +196,7 @@ class _TodayState extends State<Today> with WidgetsBindingObserver {
                               ),
                             ),
                             const SizedBox(height: 20),
-                            FilledButton(
+                            FilledButton.tonal(
                               onPressed: practice == null
                                   ? () => setState(
                                       () => widget.budget.select(

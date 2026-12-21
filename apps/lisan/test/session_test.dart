@@ -3,12 +3,13 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:learning_core/learning_core.dart';
 import 'package:lisan/app/practice.dart';
+import 'package:lisan/app/demo.dart';
 
 void main() {
   late MemoryLog store;
   late DateTime clock;
   Future<Practice> launch() async {
-    final p = Practice(store, MemoryBudget(), () => clock);
+    final p = Practice(store, MemoryBudget(), () => clock, source: demoJson);
     await p.open();
     return p;
   }
@@ -43,7 +44,11 @@ void main() {
     await reopened.save('answer', choice: 'b');
     await reopened.save('finish');
     expect(reopened.count('independent'), 3);
-    expect(reopened.count('assisted'), 3);
+    expect(reopened.count('assisted') + reopened.count('related'), 3);
+    expect(reopened.count('related'), 3);
+    expect(reopened.count('assisted'), 0);
+    final scores = Mastery.replay(await store.history(), await store.plans());
+    expect(scores.values.expand((v) => v.accepted), hasLength(3));
     expect(reopened.session!.phase, Phase.completed);
   });
 
