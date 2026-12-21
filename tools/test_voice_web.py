@@ -28,6 +28,21 @@ def verify():
             page.set_default_timeout(10000)
             errors = []
             page.on('pageerror', lambda e: errors.append(type(e).__name__))
+            # Observe native playback, including dynamically created audio elements.
+            page.add_init_script("""
+                window.lisanPlayback = [];
+                const originalPlay = HTMLMediaElement.prototype.play;
+                HTMLMediaElement.prototype.play = function (...args) {
+                    this.addEventListener('playing', () => {
+                        const sample = {rate: this.playbackRate, start: performance.now()};
+                        window.lisanPlayback.push(sample);
+                        this.addEventListener('ended', () => {
+                            sample.elapsed = performance.now() - sample.start;
+                        }, {once: true});
+                    }, {once: true});
+                    return originalPlay.apply(this, args);
+                };
+            """)
             page.goto(url + ('LISAN.html' if portable else ''))
             page.locator('flt-semantics-placeholder').evaluate('e=>e.click()')
             if portable:
@@ -53,7 +68,7 @@ def verify():
                 tap('لغو ضبط')
                 tap('ضبط موقت')
                 visible('در حال ضبط')
-                page.wait_for_timeout(1400)
+                page.wait_for_timeout(2600)
                 tap('پایان ضبط')
                 visible('آمادهٔ بازشنیدن')
                 tap('افزایش آغاز')
@@ -68,6 +83,10 @@ def verify():
                     visible('پخش پایان یافت')
                     times.append(round(monotonic() - start, 3))
                 print('Wall times 0.75x / 1.25x (s):', times)
+                observed = page.evaluate('window.lisanPlayback.filter(s => s.elapsed > 0)')
+                print('Native rates and elapsed ms:', [(s['rate'], round(s['elapsed'])) for s in observed])
+                assert [s['rate'] for s in observed] == [0.75, 1.25]
+                assert observed[0]['elapsed'] > observed[1]['elapsed']
                 assert times[0] > times[1]
                 tap('1×')
                 tap('ضبط دوم برای مقایسه')
