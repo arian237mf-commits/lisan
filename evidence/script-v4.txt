@@ -1,0 +1,150 @@
+LISAN script-v4 · 2026-12-21 · work
+Base 78b662461f71ee98da36eaa2bbaeb7e926fa7478. Offline lesson, not a published pack.
+Host Debian 13 x64, Flutter 3.44.0, Dart 3.12.0. Browser automation via Playwright 1.62.0.
+Synthetic fixtures only. No physical microphone, private data, real device or educational validation.
+Scope by owner instruction: Windows, Android and Web. State and accepted evidence unchanged.
+
+Baseline Actions check via GitHub API /repos/arian237mf-commits/lisan/actions/runs?branch=main
+Run 50797945414 for 78b6624 was the latest main run at inspection. Checks, Windows,
+Android debug and web built. Job 156765798510 failed in flutter build linux --no-pub.
+Both Apple jobs were cancelled. Work on those targets was deferred per owner instruction.
+Local host has no Android SDK or Windows runner. Check Actions for the exact work SHA
+for platform results and artifact availability. A packaged build is not a device test.
+
+Before implementation
+cd apps/lisan && flutter test --no-pub -r expanded test/session_test.dart
+00:00 +0 -1: six distinct gradual activities end in a durable summary [E]
+  Expected: an object with length of a value greater than or equal to <6>
+    Actual: Set:['L0.1.d1.shape', 'L0.1.d1.dot']
+00:00 +0 -2: independent families stay independent through switch and pause [E]
+  Expected: false
+    Actual: <true>
+00:00 +0 -3: due boundary and completing one review keep other due items visible [E]
+  Invalid argument(s): finish
+00:00 +0 -4: unknown is unassessed, not a wrong answer [E]
+  Expected: Outcome:<Outcome.unknown>
+    Actual: Outcome:<Outcome.fail>
+00:00 +0 -4: Some tests failed.
+
+Original 78b6624 debug file opened offline. Started the lesson and answered بِ.
+Exported the resulting two-event test fixture through the app, without audio or notes.
+First fresh-profile import stopped after the rollback ZIP download. file_picker_web 4.4.0
+returns null for browser downloads even when it successfully starts a download.
+playwright._impl._errors.TimeoutError: Locator.press: Timeout 14000ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="جایگزینی", exact=True)
+
+The web adapter now distinguishes the request from confirmation of a saved backup.
+The destructive second confirmation remains mandatory. The browser test reads the backup
+and checks the ZIP before confirming in a disposable profile.
+
+First concurrent audio run failed the 0.75x vs 1.25x timing comparison.
+Chromium synthetic input only 156.0.8078.79 pointer
+Denied permission handled
+Wall times 0.75x / 1.25x (s): [2.217, 2.261]
+Serial capture with native HTMLMediaElement instrumentation before the web audio fix
+Chromium synthetic input only 156.0.8078.79 pointer
+Denied permission handled
+Wall times 0.75x / 1.25x (s): [3.746, 3.179]
+Native rates and elapsed ms: [(0.75, 3359), (1, 2582)]
+Replaced identical byte-backed data URLs with short-lived local Blob URLs. Kept the wall-time assertion and added direct rate and duration checks.
+
+Validated revision 213ae531ed9deab571f96438b3c4dc277f067cd9
+f56663feda121c6c4155e0236a06ee38fabeb2d3a1c70a05d161a4fbf00aab73  demo/LISAN.html
+6b606ce45d26a090c9634a5f7cd0a1ba5c15932e39b5a8c2d849ac7305664417  spec/lesson.json
+cbc302663983653c4a9b677d8af83fa529b577a03603b43b36c6842627ba0470  tests/fixtures/starter-78b6624.zip
+python3 tools/demo.py --check (twice, identical output). Generation uses Dart Lesson.parse and QuestionBank.
+Six test groups: 23 + 6 + 31 + 24 + 12 + 40 = 136. Excerpts follow.
++ python3 tools/agent.py check
+39 cards; 81 criteria; 16 recorded done; structural checks only
++ python3 tools/agent.py next
+Blocked: 11 13 17 22
++ python3 -B -m unittest discover -s tests -v
+Ran 23 tests in 6.408s
+OK
++ unshare -Urn python3 -B -m unittest discover -s tests/integration -v
+Ran 6 tests in 0.839s
+OK
++ dart format --output=none --set-exit-if-changed packages/learning_core/lib packages/learning_core/test packages/learning_core/bin packages/local_store/lib packages/local_store/test packages/local_store/bin apps/lisan/lib apps/lisan/test
+Formatted 86 files (0 changed) in 0.30 seconds.
++ cd packages/learning_core
++ dart analyze
+No issues found!
++ dart test -r expanded --concurrency=1
+00:02 +31: All tests passed!
++ cd packages/local_store
++ dart analyze
+No issues found!
++ dart test -r expanded --concurrency=1
+00:07 +24: All tests passed!
++ dart test -r expanded -p chrome test/web_test.dart
+00:00 +12: All tests passed!
++ cd apps/lisan
++ flutter analyze --no-pub
+No issues found! (ran in 2.3s)
++ flutter test --no-pub -r expanded --concurrency=1
+00:37 +40: All tests passed!
+tools/build_web.sh release && python3 -B tools/test_release_web.py
+Compiling lib/main.dart for the Web...                             64.6s
+✓ Built build/web
+37 static files 5531817defa9268df9ded943929f227a629e6d29ec303ee18498b379db7a0815
+Chromium 156.0.8078.79 release: no draft markers or lesson controls, library opened
+tools/build_web.sh debug
+✓ Built build/web
+37 static files 834d89cc586b611c808f4f253037f5544657dbf672202f6028b82ae70b1cabde
+demo/LISAN.html 8359556 bytes, 18 embedded resources
+python3 -Bu tools/test_web_start.py
+test_failed_bootstrap (__main__.Launch.test_failed_bootstrap) ... ok
+test_open_folder_without_server (__main__.Launch.test_open_folder_without_server) ... ok
+test_portable (__main__.Launch.test_portable) ... ok
+test_portable_http (__main__.Launch.test_portable_http) ... ok
+test_subpath (__main__.Launch.test_subpath) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 15.878s
+
+OK
+python3 -Bu tools/web_journey.py
+Chromium 156.0.8078.79
+Shell installed. Server stopped and browser offline.
+Feedback restored offline in new tab.
+Offline ZIP export verified independently.
+Next-day review, restored hint, assisted feedback. No external requests or page errors.
+python3 -Bu tools/test_session_web.py
+Offline file, Chromium 156.0.8078.79
+Six activities, pause/resume, independent 2, assisted 2, failed 1, unknown 1
+Fresh profile ZIP restore and next day reviews 3 -> 2 -> 1 -> 0
+Actual starter-v1 ZIP from 78b6624 restored feedback and advanced
+python3 -Bu tools/test_library_web.py
+Offline Chromium 156.0.8078.79 opened local .book, exported page 2 bookmark with matching edition.
+LISAN_SCREENSHOTS=evidence for test_session_web.py. Fixed clock: Feb 1 and 2, 2026, 10:00 UTC.
+d30947ff2ad0da6a1e9df894c95c40de72bf543d59d08946ff1184147c7e1137  evidence/script-start.png
+cd1ef280b650eff819c030b24b13c9497d15a8c7e7e85d034be395f8771b2ba4  evidence/script-practice.png
+2d3bc7083d40c22944a22c136953638f57f1ad0c4ba77f789b805841307f8a1c  evidence/script-end.png
+Default HTTP pointer input
+CHROME_EXECUTABLE=/usr/bin/chromium python3 -Bu tools/test_voice_web.py
+Chromium synthetic input only 156.0.8078.79 pointer
+Denied permission handled
+Wall times 0.75x / 1.25x (s): [4.053, 2.311]
+Native rates and elapsed ms: [(0.75, 3157), (1.25, 1912)]
+Cancel, capture, playback and deletion completed
+LISAN_VOICE_KEYS=1
+CHROME_EXECUTABLE=/usr/bin/chromium python3 -Bu tools/test_voice_web.py
+Chromium synthetic input only 156.0.8078.79 keyboard
+Denied permission handled
+Wall times 0.75x / 1.25x (s): [3.737, 2.581]
+Native rates and elapsed ms: [(0.75, 3240), (1.25, 1970)]
+Cancel, capture, playback and deletion completed
+LISAN_VOICE_PORTABLE=1 (single file via loopback, offline after launch)
+CHROME_EXECUTABLE=/usr/bin/chromium python3 -Bu tools/test_voice_web.py
+Chromium synthetic input only 156.0.8078.79 pointer
+Denied permission handled
+Wall times 0.75x / 1.25x (s): [3.83, 3.305]
+Native rates and elapsed ms: [(0.75, 3373), (1.25, 2324)]
+Cancel, capture, playback and deletion completed
+Caveats: final visuals use draft data. Synthetic input cannot establish real-world sound,
+pitch, pronunciation, interruption handling on a phone or readiness for distribution.
+No package for reading Hafs, model approval, or independent language review was obtained.
+Rollback: export the latest ZIP and retain the pre-upgrade backup. Use the original
+78b6624 checkout and a separate browser profile with the pre-upgrade ZIP. Do not overwrite
+the newer journal or assume old software can read new session records.
