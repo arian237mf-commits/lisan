@@ -1,5 +1,5 @@
-import 'dart:typed_data';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:local_store/local_store.dart';
 
@@ -14,13 +14,17 @@ class TransferPanel extends StatefulWidget {
 class _TransferPanelState extends State<TransferPanel> {
   bool audio = false, busy = false;
   String message = '';
-  Future<bool> save(Uint8List bytes, String name) async =>
-      await FilePicker.saveFile(
-        fileName: 'lisan-$name-${DateTime.now().millisecondsSinceEpoch}.zip',
-        bytes: bytes,
-        mimeType: 'application/zip',
-      ) !=
-      null;
+  Future<bool> requestSave(Uint8List bytes, String name) async {
+    final uri = await FilePicker.saveFile(
+      fileName: 'lisan-$name-${DateTime.now().millisecondsSinceEpoch}.zip',
+      bytes: bytes,
+      mimeType: 'application/zip',
+    );
+    // file_picker_web 4.4 returns null after requesting a browser download.
+    // Require the user's separate confirmation of the rollback file below.
+    return kIsWeb || uri != null;
+  }
+
   Future<bool> confirm(String text, String action) async {
     if (!mounted) return false;
     return await showDialog<bool>(
@@ -51,7 +55,7 @@ class _TransferPanelState extends State<TransferPanel> {
     try {
       if (!importing) {
         final data = await widget.store.snapshot();
-        if (await save(data.encode(includeAudio: audio), 'export')) {
+        if (await requestSave(data.encode(includeAudio: audio), 'export')) {
           message = 'درخواست ذخیره انجام شد. فایل را بررسی کن.';
         }
         return;
@@ -75,9 +79,9 @@ class _TransferPanelState extends State<TransferPanel> {
       )) {
         return;
       }
-      if (!await save(preview.backup, 'rollback')) return;
+      if (!await requestSave(preview.backup, 'rollback')) return;
       if (!await confirm(
-        'آیا فایل پشتیبان ذخیره شده و می‌خواهی همهٔ داده‌های یادگیری با فایل انتخابی جایگزین شوند؟',
+        'پیش از ادامه، ذخیره شدن فایل پشتیبان را بررسی کن. اگر ذخیره نشد، لغو کن. آیا پشتیبان را داری و می‌خواهی همهٔ داده‌های یادگیری با فایل انتخابی جایگزین شوند؟',
         'جایگزینی',
       )) {
         return;
