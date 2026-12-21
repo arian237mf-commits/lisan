@@ -12,7 +12,7 @@ WEB = Path(__file__).resolve().parents[1] / 'apps/lisan/build/web'
 
 def check():
     code = (WEB / 'main.dart.js').read_bytes()
-    for marker in (b'L0.1.d1.shape', b'L0.1.d2.kasra', b'original-demo', b'ba-position-a'):
+    for marker in (b'L0.1.d1.shape', b'L0.1.d2.kasra', b'original-demo', b'ba-position-a', b'L0.1.d6.final', b'L0.1.d5.double'):
         assert marker not in code, marker
     with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=WEB)) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
@@ -23,7 +23,7 @@ def check():
         page.goto(f'http://127.0.0.1:{server.server_port}/')
         page.locator('flt-semantics-placeholder').evaluate('e=>e.click()')
         page.locator('flt-semantics').get_by_text('تأییدشده نصب نشده', exact=False).wait_for()
-        for name in ('شروع درس', 'ادامه', 'مرور سررسید', 'گشت واژگان', 'کارگاه جمله'):
+        for name in ('شروع درس', 'ادامه', 'مرور سررسید', 'گشت واژگان', 'کارگاه جمله', 'تمرین جبرانی', 'ادامهٔ مسیر'):
             assert page.get_by_role('button', name=name, exact=True).count() == 0, name
         page.get_by_role('button', name='کتابخانه و تاریخ واژه‌ها').press('Enter')
         page.get_by_role('button', name='باز کردن فایل').wait_for()

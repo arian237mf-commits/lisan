@@ -76,7 +76,17 @@ jobs:
           python3 tools/test_web_start.py
           python3 tools/web_journey.py
           python3 tools/test_session_web.py
+          python3 tools/test_path_web.py
+          python3 tools/test_recovery_web.py
           python3 tools/test_library_web.py
+          sha256sum demo/LISAN.html >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: startsWith(matrix.target, 'web ')
+        with:
+          name: LISAN-Web-offline-debug-${{ github.sha }}
+          path: demo/LISAN.html
+          if-no-files-found: error
+          retention-days: 7
       - name: Build Windows x64 practice bundle and verify its contents
         if: matrix.target == 'windows'
         working-directory: apps/lisan

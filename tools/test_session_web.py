@@ -64,6 +64,8 @@ def session():
             visible('بازیابی انجام شد')
 
         page = fresh()
+        restore(ROOT / 'tests/fixtures/v4-start.zip')
+        tap('انتقال و بازیابی')
         capture('start')
         tap('شروع درس')
         visible('نقطهٔ ب')
@@ -86,11 +88,11 @@ def session():
                 page.get_by_role('button', name='بعدی', exact=True).wait_for(state='detached')
         tap('پایان جلسه')
         visible('۶ فعالیت دیداری')
-        for count in ['مستقل  ۲', 'با کمک  ۲', 'ناموفق  ۱', 'سنجیده‌نشده  ۱']:
+        for count in ['مستقل  ۲', 'با کمک درخواستی  ۰', 'تمرین مرتبط  ۲', 'پس از اصلاح  ۰', 'ناموفق  ۱', 'سنجیده‌نشده  ۱']:
             visible(count)
         visible('نزدیک‌ترین مرور')
         capture('end')
-        print('Six activities, pause/resume, independent 2, assisted 2, failed 1, unknown 1')
+        print('Six activities, pause/resume, independent 2, related 2, requested help 0, failed 1, unknown 1')
         tap('انتقال و بازیابی')
         with page.expect_download() as export:
             tap('خروجی ZIP')
@@ -125,6 +127,22 @@ def session():
         tap('بعدی')
         visible('جای نقطه')
         print('Actual starter-v1 ZIP from 78b6624 restored feedback and advanced')
+        page.context.close()
+        for kind, label in [('hint', 'اول نقطه'), ('partial','حرف را درست'),
+                            ('summary', '۶ فعالیت دیداری'), ('review','اول نقطه')]:
+            page = fresh(2)
+            restore(ROOT / f'tests/fixtures/v4-{kind}.zip')
+            visible(label)
+            if kind == 'review':
+                visible('مرور یک فعالیت')
+                tap('بَ')
+                tap('پایان مرور')
+                visible('۶ فعالیت دیداری')
+            if kind == 'summary':
+                tap('ادامهٔ مسیر')
+                visible('آشنایی با نشانه')
+            page.context.close()
+            print('126be13 ZIP restored:', kind)
         assert not errors, errors[:5]
         browser.close()
 
