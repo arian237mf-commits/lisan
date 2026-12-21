@@ -12,6 +12,7 @@ enum EvidenceFlag {
   incomplete,
   repeat,
   unknown,
+  practiceOnly,
 }
 
 enum Mistake {
@@ -76,6 +77,7 @@ class Mastery {
       final profile = (key: key, sound: sounds[e.id]);
       final view = profiles.putIfAbsent(profile, Mastery.new);
       EvidenceFlag? reason = flags[e.id];
+      if (e.practiceOnly) reason ??= EvidenceFlag.practiceOnly;
       if (e.help ||
           reason == EvidenceFlag.revealed ||
           reason == EvidenceFlag.helped) {

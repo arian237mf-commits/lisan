@@ -11,3 +11,4 @@ export 'src/history.dart';
 export 'src/reader.dart';
 export 'src/sync.dart';
 export 'src/workshop_sources.dart';
+export 'src/formal.dart';

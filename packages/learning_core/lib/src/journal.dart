@@ -130,6 +130,7 @@ class StudyEvent {
   final StudyItem? item;
   final Outcome? result;
   final bool help;
+  final bool practiceOnly;
   StudyEvent(
     this.id,
     this.session,
@@ -144,6 +145,7 @@ class StudyEvent {
     this.parent,
     this.data = '',
     this.help = false,
+    this.practiceOnly = false,
   }) {
     final scoring = [
       ActionKind.attempt,
@@ -178,6 +180,7 @@ class StudyEvent {
     'parent': parent,
     'data': data,
     'help': help,
+    if (practiceOnly) 'practiceOnly': true,
   };
   factory StudyEvent.fromJson(Map j) => StudyEvent(
     j['id'],
@@ -193,6 +196,7 @@ class StudyEvent {
     parent: j['parent'],
     data: j['data'],
     help: j['help'],
+    practiceOnly: j['practiceOnly'] ?? false,
   );
 }
 
@@ -311,6 +315,7 @@ Iterable<StudyEvent> effectiveAttempts(Iterable<StudyEvent> rows) {
       result: e.result,
       data: base.data,
       help: base.help || e.help,
+      practiceOnly: base.practiceOnly || e.practiceOnly,
     );
   }
   return effective.values;
