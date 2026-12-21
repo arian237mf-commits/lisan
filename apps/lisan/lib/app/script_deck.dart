@@ -34,7 +34,12 @@ List<Lesson> parseScript(String source) {
     final key = l.answers;
     if (day is! int ||
         day < 1 ||
-        day > 2 ||
+        j['rank'] is! int ||
+        j['starter'] is! bool ||
+        j['topic'] is! String ||
+        j['example'] is! String ||
+        (j['example'] as String).trim().isEmpty ||
+        !['select', 'build', 'error'].contains(j['interaction']) ||
         !l.id.startsWith('L0.1.d$day.') ||
         j['unit'] != 'L0.1' ||
         j['status'] != 'draft' ||
@@ -50,18 +55,55 @@ List<Lesson> parseScript(String source) {
         !keys.add(StudyItem.lesson(l, 'starter-dev').key('local'))) {
       throw const FormatException('draft activity');
     }
-    final answer = key.options[key.accepted.single]!;
-    final normalized = l.instruction
-        .replaceAll(RegExp(r'[\u200b-\u200f\u2066-\u2069]'), '')
-        .replaceAll(RegExp(r'\s+'), ' ');
-    if (RegExp(
-          '(?:^|[^ا-ی])${RegExp.escape(answer)}(?:[^ا-ی]|\$)',
-        ).hasMatch(normalized) ||
-        normalized.contains('پاسخ صحیح') ||
-        normalized.contains('گزینهٔ درست ')) {
-      throw const FormatException('answer in question');
+    final retry = retryLesson(l);
+    if (retry.instruction == l.instruction ||
+        (retry.answers as ChoiceKey).accepted.length != 1) {
+      throw const FormatException('missing fresh sample');
     }
+    if (j['interaction'] == 'build') {
+      final tiles = (j['pieces'] as List).cast<String>();
+      if (tiles.length != 2 ||
+          tiles.toSet().length != 2 ||
+          key.options.length != 2 ||
+          !key.options.values.contains(tiles.join()) ||
+          !key.options.values.contains(tiles.reversed.join())) {
+        throw const FormatException('unbuildable answer');
+      }
+    }
+    _question(l);
+    _question(retry);
     visit(l, {});
   }
   return List.unmodifiable(items);
+}
+
+Lesson retryLesson(Lesson base) {
+  final fields = base.toJson();
+  final variant = fields['retry'] as Map;
+  if (variant.length != 4 ||
+      !variant.keys.every(
+        ['instruction', 'choices', 'accept', 'feedback'].contains,
+      )) {
+    throw const FormatException('retry fields');
+  }
+  return Lesson.parse({
+    ...fields,
+    ...variant,
+    'interaction': 'select',
+  }, development: true);
+}
+
+void _question(Lesson l) {
+  final key = l.answers as ChoiceKey;
+  final answer = key.options[key.accepted.single]!;
+  final normalized = l.instruction
+      .replaceAll(RegExp(r'[\u200b-\u200f\u2066-\u2069]'), '')
+      .replaceAll(RegExp(r'\s+'), ' ');
+  if (RegExp(
+        '(?:^|[^ا-ی])${RegExp.escape(answer)}(?:[^ا-ی]|\$)',
+      ).hasMatch(normalized) ||
+      normalized.contains('پاسخ صحیح') ||
+      normalized.contains('گزینهٔ درست ')) {
+    throw const FormatException('answer in question');
+  }
 }
