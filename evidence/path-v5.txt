@@ -1,0 +1,146 @@
+LISAN v5 · 2026-12-21 UTC · development exercise, L0.1 script only
+Tested source and packaged file at ca0066989c268f0a4bd02379a622467f15687a89
+Linux x64, Flutter 3.44.0, Dart 3.12.0, Python 3.12.14, Playwright 1.62.0
+Disposable synthetic records only. No external textbook, scripture, voice, grades or learner history.
+
+Baseline before edits
+git status -sb, git rev-parse HEAD, python3 tools/agent.py check, status, next
+## work
+126be13e11835540e4ac2369450cd56dfeb937ac
+39 cards; 81 criteria; 16 recorded done; structural checks only
+39 cards; 81 criteria; 16 recorded done; structural checks only
+Ready:
+11 blocked ۶ آزمون جدید شامل وقفهٔ شبیه‌سازی‌شده و سقف یک دقیقه گذشت. کنترل محدوده، سرعت، پخش و حذف با کلیک و صفحه‌کلید و ورودی مصنوعی مرورگر گذشت. گوشی واقعی با رضایت ضبط برای بررسی تماس ورودی، سرعت و زیروبمی، لغو و پاک‌سازی باقی‌مانده.
+13 blocked پیش‌بررسی محلی کل ارجاعات و نگاشت اضافه شد. ۴ آزمون ذخیره و آزمون تصویر واژهٔ غیرقرآنی گذشت. نسخهٔ واقعی بررسی نشده است. اصل مجاز حفص، فراداده و هش مستقل، نگاشت تأییدشده و بازبینی تمام نسخه و تصویر علائم واقعی.
+17 blocked ۳ آزمون تازهٔ حافظه، پاسخ دیررس و حریم مقصد و ۲ آزمون مقایسهٔ زوجی گذشت. سنجش روی مدل و ارزیاب واقعی انجام نشد. مدل مجاز و قابل اجرا، مجموعهٔ ثابت و ارزیابی مستقل تناسب بغدادی، استناد و انتقال یادگیری در دو اجرای واقعی.
+22 blocked کارگاه منبع‌دار با صورت‌های صرفی و دو عبارت و توضیح صفحه‌دار آزموده شد. دادهٔ آزمون نمادین است. نمونه‌های واقعی دارای مجوز و شواهد صفحه‌دار و بازبینی مستقل برای صرف نامنظم و دسته‌های بلاغت و سنجش آموزشی آن‌ها.
+Blocked: 11 13 17 22
+
+v4 before editing: demo/LISAN.html SHA-256 f56663feda121c6c4155e0236a06ee38fabeb2d3a1c70a05d161a4fbf00aab73
+Direct file exports with isolated browser profiles. start (2 events), hint (2),
+partial (3), summary (19), active review (21). No personal notes or recordings.
+Initial probes in apps/lisan with flutter test --no-pub -r expanded test/path_test.dart
+00:00 +0 -1: unknown without a deadline offers a recovery opportunity after a day [E]
+  Invalid argument(s): recover
+00:00 +0 -2: an unprompted family variant is not requested help [E]
+  Expected: <1>
+    Actual: <0>
+00:00 +0 -3: a reversed list cannot start on a dependent item [E]
+  Expected: empty
+    Actual: ['L0.1.d2.ta']
+00:00 +3: All tests passed!
+Additional case after first implementation: changing a correct recovery to unknown
+00:00 +0 -1: a later edit cannot requeue a successful recovery [E]
+  Expected: empty
+    Actual: [0]
+00:00 +9: All tests passed!
+
+Final local regression, 147 checks excluding browser journeys below.
+python3 -B -m unittest discover -s tests -v
+unshare -Urn python3 -B -m unittest discover -s tests/integration -v
+dart format --output=none --set-exit-if-changed packages/learning_core/{lib,test,bin} packages/local_store/{lib,test,bin} apps/lisan/{lib,test}
+In learning_core and local_store run dart analyze and dart test -r expanded --concurrency=1
+In local_store also run dart test -r expanded -p chrome test/web_test.dart
+In apps/lisan run flutter analyze --no-pub and flutter test --no-pub -r expanded --concurrency=1
+Ran 23 tests in 6.282s
+OK
+Ran 6 tests in 1.335s
+OK
+Formatted 90 files (0 changed) in 0.41 seconds.
+No issues found!
+00:04 +33: All tests passed!
+No issues found!
+00:13 +24: All tests passed!
+00:01 +12: All tests passed!
+No issues found! (ran in 2.4s)
+00:50 +49: All tests passed!
+Includes reversed catalog, prerequisite enforcement, write failure before commit,
+visible time, 25 unknown responses, no residual mastery or duplicate target,
+24-hour boundary and aid not postponing a scheduled item. Synthetic held-out forms
+8/8 after 7 days pass, 9/7 fail, day 6 insufficient. Not an approved assessment.
+
+python3 tools/demo.py --check passed for both starter and full catalog.
+tools/build_web.sh release from clean source snapshot, then python3 tools/test_release_web.py
+37 static files 1eebc84f5210f97df527f53d349ace496878a5035c7923bdb6cf6845e976f919
+Chromium 156.0.8078.79 release: no draft markers or lesson controls, library opened
+tools/build_web.sh debug (lesson generator checked again)
+37 static files 2f965a91225f4fb41038fd0f0b3f79268d449577d27c05069790c5e3176a0478
+demo/LISAN.html 8382684 bytes, 18 embedded resources
+Browser tests with synthetic profiles. Dates in the two new tests use a fixed clock from 2026-03-01 UTC.
+python3 tools/test_web_start.py
+test_failed_bootstrap (__main__.Launch.test_failed_bootstrap) ... ok
+test_open_folder_without_server (__main__.Launch.test_open_folder_without_server) ... ok
+test_portable (__main__.Launch.test_portable) ... ok
+test_portable_http (__main__.Launch.test_portable_http) ... ok
+test_subpath (__main__.Launch.test_subpath) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 12.534s
+
+OK
+python3 tools/web_journey.py
+Chromium 156.0.8078.79
+Shell installed. Server stopped and browser offline.
+Feedback restored offline in new tab.
+Offline ZIP export verified independently.
+Next-day review, restored hint, assisted feedback. No external requests or page errors.
+python3 tools/test_library_web.py
+Offline Chromium 156.0.8078.79 opened local .book, exported page 2 bookmark with matching edition.
+python3 tools/test_session_web.py
+Offline file, Chromium 156.0.8078.79
+Six activities, pause/resume, independent 2, related 2, requested help 0, failed 1, unknown 1
+Fresh profile ZIP restore and next day reviews 3 -> 2 -> 1 -> 0
+Actual starter-v1 ZIP from 78b6624 restored feedback and advanced
+126be13 ZIP restored: hint
+126be13 ZIP restored: partial
+126be13 ZIP restored: summary
+126be13 ZIP restored: review
+python3 tools/test_path_web.py
+Offline file, Chromium 156.0.8078.79
+Day 1 completed 4 visual activities
+Day 2 completed 5 visual activities
+Day 3 completed 4 visual activities
+Day 4 completed 4 visual activities
+Day 5 completed 4 visual activities
+Day 6 completed 4 visual activities
+25 activities, direct file, RTL mobile and desktop, keyboard, resume each day, revisit OK
+python3 tools/test_recovery_web.py
+Offline file, Chromium 156.0.8078.79
+Day 1 completed 4 visual activities
+Unknown 4/4, after 24h recovered the fatha goal, 3 pending after 7 more days, no independent review
+Offline file, Chromium 156.0.8078.79
+ZIP reimport into fresh profile preserved remediation and next goal
+Screenshots from LISAN_SCREENSHOTS runs, day 1 at 360x1110 and day 6 at 1200x1110. RTL marks checked visually.
+python3 tools/test_voice_web.py (Chromium synthetic input, pointer, LISAN_VOICE_KEYS=1, LISAN_VOICE_PORTABLE=1)
+Chromium synthetic input only 156.0.8078.79 pointer
+Denied permission handled
+Wall times 0.75x / 1.25x (s): [3.703, 2.632]
+Native rates and elapsed ms: [(0.75, 3314), (1.25, 2004)]
+Cancel, capture, playback and deletion completed
+Chromium synthetic input only 156.0.8078.79 keyboard
+Denied permission handled
+Wall times 0.75x / 1.25x (s): [3.63, 2.495]
+Native rates and elapsed ms: [(0.75, 3246), (1.25, 1949)]
+Cancel, capture, playback and deletion completed
+Chromium synthetic input only 156.0.8078.79 pointer
+Denied permission handled
+Wall times 0.75x / 1.25x (s): [3.574, 2.526]
+Native rates and elapsed ms: [(0.75, 3306), (1.25, 1976)]
+Cancel, capture, playback and deletion completed
+
+Development builds and simulated input do not establish physical microphone, phone,
+Windows runtime or scientific validation. No production exercises. No change to card
+14, state, blockers or prior evidence. See D25 for rollback using the pre-upgrade
+ZIP and 126be13 in a separate profile. Match the work commit in GitHub Actions
+to check the three CI uploads separately from these local test results.
+SHA-256 of local files
+fc0e4cd8e52143bf57c206f8a98ad1b94b4bf3498b9a14d86ad1d04ae09b6c64  demo/LISAN.html
+75a1fe23f89c3295b9c7f23691c8de0b20f70703c4bae28270994874b018ea6f  tests/fixtures/v4-hint.zip
+49dfbb151dd39787e0f33536465cb0a250e233816fab1f1ec5c6ed380b0135d1  tests/fixtures/v4-partial.zip
+75204c0a89720f3fd833390c9fd64aa67d112ee43bd3aad61c041ce1de2c0059  tests/fixtures/v4-review.zip
+5aa3a0e6187a90ba930908e6865d9c221e9a0a8f9ec33a24e8cab4df752123d1  tests/fixtures/v4-start.zip
+1a6918eb7c92e1163742dd395a699a6c6b7928fb764a2f55c3f8c7673f961a15  tests/fixtures/v4-summary.zip
+6fa77518953c1a6f76016241422b509a12e4f40261bda4ef1d6575667f0d13f8  evidence/v5-complete.png
+e9c151a1ccbd0b698bca63635c5e284b9eb73dbbec191dd5f1bcd960315185e9  evidence/v5-day1.png
+49ad5d3c176b090c2181f56b65b51267e95def82b5d2f4059af4dc02fc675db3  evidence/v5-day6.png
+e72e1e4a08ade7c89e21ec8c38e7eaf0050b3be78da6549b9011e382f41b4ba0  evidence/v5-recovery.png
